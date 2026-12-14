@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.length1 import Length1OrStr
+from .enums.length_api_v1_summarize_request import LengthApiV1SummarizeRequestOrStr
 
 
 class ApiV1SummarizeRequest(SdkBaseModel):
@@ -11,7 +11,10 @@ class ApiV1SummarizeRequest(SdkBaseModel):
     """Sapling API key. Required when no "Authorization: Bearer <key>" header is sent; when both are sent, the body key
     takes precedence over the header."""
 
-    length: Optional[Length1OrStr] = UNSET
+    length: Optional[LengthApiV1SummarizeRequestOrStr] = UNSET
+    """Target summary size: "short" (1-2 sentences), "medium" (one paragraph, the default) or "long" (a few short
+    paragraphs)."""
+
     return_usage: bool = False
     """When true, a successful JSON-object response additionally carries "usage": {"characters": <n>} — the billable
     character count this request submitted (0 for unbilled requests; the 2.5x adjustment for logographic languages is
@@ -31,7 +34,7 @@ class ApiV1SummarizeRequest(SdkBaseModel):
 
 class ApiV1SummarizeRequestDict(TypedDict):
     key: NotRequired[str]
-    length: NotRequired[Length1OrStr]
+    length: NotRequired[LengthApiV1SummarizeRequestOrStr]
     return_usage: NotRequired[bool]
     text: str
     texts: NotRequired[list[str]]

@@ -61,13 +61,19 @@ from ..errors.sapling_reject_edit_error import SaplingRejectEditErrorBody, sapli
 from ..errors.sapling_spellcheck_error import SaplingSpellcheckErrorBody, sapling_spellcheck_error_mapper
 from ..models.api_v1_custom_filter_request import ApiV1CustomFilterRequest, ApiV1CustomFilterRequestDict
 from ..models.api_v1_custom_filter_response import ApiV1CustomFilterResponse
-from ..models.api_v1_custom_filter_response1 import ApiV1CustomFilterResponse1
+from ..models.api_v1_custom_filter_response_sapling_add_custom_filter import (
+    ApiV1CustomFilterResponseSaplingAddCustomFilter,
+)
 from ..models.api_v1_custom_mapping_request import ApiV1CustomMappingRequest, ApiV1CustomMappingRequestDict
 from ..models.api_v1_custom_mapping_response import ApiV1CustomMappingResponse
-from ..models.api_v1_custom_mapping_response1 import ApiV1CustomMappingResponse1
+from ..models.api_v1_custom_mapping_response_sapling_add_custom_mapping import (
+    ApiV1CustomMappingResponseSaplingAddCustomMapping,
+)
 from ..models.api_v1_dictionary_request import ApiV1DictionaryRequest, ApiV1DictionaryRequestDict
 from ..models.api_v1_dictionary_response import ApiV1DictionaryResponse
-from ..models.api_v1_dictionary_response1 import ApiV1DictionaryResponse1
+from ..models.api_v1_dictionary_response_sapling_add_dictionary_entry import (
+    ApiV1DictionaryResponseSaplingAddDictionaryEntry,
+)
 from ..models.api_v1_edits_accept_request import ApiV1EditsAcceptRequest, ApiV1EditsAcceptRequestDict
 from ..models.api_v1_edits_accept_response import ApiV1EditsAcceptResponse
 from ..models.api_v1_edits_reject_request import ApiV1EditsRejectRequest, ApiV1EditsRejectRequestDict
@@ -118,7 +124,7 @@ class Proofreading:
                 ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only request over
                 the limit fails authentication instead (401), because the key cannot be read from the oversized body.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1EditsAcceptResponseSaplingAcceptEdit | Error | PaymentRequired1 | PayloadTooLarge1 |
+                ``ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf | Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(self._with_raw_response.sapling_accept_edit(edit_hash, body, request_options=request_options))
 
@@ -127,7 +133,7 @@ class Proofreading:
         body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1CustomFilterResponse1:
+    ) -> ApiV1CustomFilterResponseSaplingAddCustomFilter:
         """Suppress suggestions that change ``inp`` into ``out``. Note the request keys are ``inp``/``out`` while
         responses use ``input``/``output``.
 
@@ -153,7 +159,7 @@ class Proofreading:
                 not the usual ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only
                 request over the limit fails authentication instead (401), because the key cannot be read from the
                 oversized body. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_add_custom_filter(body, request_options=request_options))
 
     def sapling_add_custom_mapping(
@@ -161,7 +167,7 @@ class Proofreading:
         body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1CustomMappingResponse1:
+    ) -> ApiV1CustomMappingResponseSaplingAddCustomMapping:
         """Suggest ``mapping`` whenever ``entry`` appears in checked text.
 
         Args:
@@ -186,7 +192,7 @@ class Proofreading:
                 not the usual ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only
                 request over the limit fails authentication instead (401), because the key cannot be read from the
                 oversized body. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_add_custom_mapping(body, request_options=request_options))
 
     def sapling_add_dictionary_entry(
@@ -194,7 +200,7 @@ class Proofreading:
         body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1DictionaryResponse1:
+    ) -> ApiV1DictionaryResponseSaplingAddDictionaryEntry:
         """Add a word the grammar and spelling checkers should accept.
 
         Args:
@@ -218,7 +224,7 @@ class Proofreading:
                 body uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
-                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
+                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(self._with_raw_response.sapling_add_dictionary_entry(body, request_options=request_options))
 
@@ -247,7 +253,7 @@ class Proofreading:
                 states that actual reset, and the body carries a matching numeric ``retry_after`` field (whose presence
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RawError``."""
+                ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_delete_custom_filter(
                 filter_id, return_usage=return_usage, request_options=request_options
@@ -283,7 +289,7 @@ class Proofreading:
                 states that actual reset, and the body carries a matching numeric ``retry_after`` field (whose presence
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RawError``."""
+                ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_delete_custom_mapping(
                 mapping_id, return_usage=return_usage, request_options=request_options
@@ -315,7 +321,7 @@ class Proofreading:
                 states that actual reset, and the body carries a matching numeric ``retry_after`` field (whose presence
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RawError``."""
+                ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_delete_dictionary_entry(
                 entry_id, return_usage=return_usage, request_options=request_options
@@ -362,7 +368,7 @@ class Proofreading:
                 Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
                 Temporarily unable to serve the request (e.g. model servers saturated). Honor Retry-After and retry.
-                ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_grammar_check(body, request_options=request_options))
 
     def sapling_list_custom_filters(
@@ -387,7 +393,8 @@ class Proofreading:
                 when the cap resets at the next UTC midnight, its ``Retry-After`` states that actual reset, and the body
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). MCP
                 OAuth access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(
             self._with_raw_response.sapling_list_custom_filters(
                 return_usage=return_usage, request_options=request_options
@@ -416,7 +423,8 @@ class Proofreading:
                 when the cap resets at the next UTC midnight, its ``Retry-After`` states that actual reset, and the body
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). MCP
                 OAuth access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(
             self._with_raw_response.sapling_list_custom_mappings(
                 return_usage=return_usage, request_options=request_options
@@ -446,7 +454,8 @@ class Proofreading:
                 when the cap resets at the next UTC midnight, its ``Retry-After`` states that actual reset, and the body
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). MCP
                 OAuth access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(
             self._with_raw_response.sapling_list_dictionary(return_usage=return_usage, request_options=request_options)
         )
@@ -486,7 +495,7 @@ class Proofreading:
                 ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only request over
                 the limit fails authentication instead (401), because the key cannot be read from the oversized body.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1EditsRejectResponseSaplingRejectEdit | Error | PaymentRequired1 | PayloadTooLarge1 |
+                ``ApiV1EditsRejectResponseSaplingRejectEditAnyOf | Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(self._with_raw_response.sapling_reject_edit(edit_hash, body, request_options=request_options))
 
@@ -527,8 +536,8 @@ class Proofreading:
                 retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent, the request
                 exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report persistent
                 occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model servers
-                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
-                RateLimited1 | RawError``."""
+                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_spellcheck(body, request_options=request_options))
 
     @property
@@ -575,7 +584,7 @@ class AsyncProofreading:
                 ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only request over
                 the limit fails authentication instead (401), because the key cannot be read from the oversized body.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1EditsAcceptResponseSaplingAcceptEdit | Error | PaymentRequired1 | PayloadTooLarge1 |
+                ``ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf | Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_accept_edit(edit_hash, body, request_options=request_options)
@@ -586,7 +595,7 @@ class AsyncProofreading:
         body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1CustomFilterResponse1:
+    ) -> ApiV1CustomFilterResponseSaplingAddCustomFilter:
         """Suppress suggestions that change ``inp`` into ``out``. Note the request keys are ``inp``/``out`` while
         responses use ``input``/``output``.
 
@@ -612,7 +621,7 @@ class AsyncProofreading:
                 not the usual ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only
                 request over the limit fails authentication instead (401), because the key cannot be read from the
                 oversized body. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_add_custom_filter(body, request_options=request_options))
 
     async def sapling_add_custom_mapping(
@@ -620,7 +629,7 @@ class AsyncProofreading:
         body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1CustomMappingResponse1:
+    ) -> ApiV1CustomMappingResponseSaplingAddCustomMapping:
         """Suggest ``mapping`` whenever ``entry`` appears in checked text.
 
         Args:
@@ -645,7 +654,7 @@ class AsyncProofreading:
                 not the usual ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only
                 request over the limit fails authentication instead (401), because the key cannot be read from the
                 oversized body. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_add_custom_mapping(body, request_options=request_options))
 
     async def sapling_add_dictionary_entry(
@@ -653,7 +662,7 @@ class AsyncProofreading:
         body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1DictionaryResponse1:
+    ) -> ApiV1DictionaryResponseSaplingAddDictionaryEntry:
         """Add a word the grammar and spelling checkers should accept.
 
         Args:
@@ -677,7 +686,7 @@ class AsyncProofreading:
                 body uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
-                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
+                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(await self._with_raw_response.sapling_add_dictionary_entry(body, request_options=request_options))
 
@@ -710,7 +719,7 @@ class AsyncProofreading:
                 states that actual reset, and the body carries a matching numeric ``retry_after`` field (whose presence
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RawError``."""
+                ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_delete_custom_filter(
                 filter_id, return_usage=return_usage, request_options=request_options
@@ -746,7 +755,7 @@ class AsyncProofreading:
                 states that actual reset, and the body carries a matching numeric ``retry_after`` field (whose presence
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RawError``."""
+                ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_delete_custom_mapping(
                 mapping_id, return_usage=return_usage, request_options=request_options
@@ -782,7 +791,7 @@ class AsyncProofreading:
                 states that actual reset, and the body carries a matching numeric ``retry_after`` field (whose presence
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RawError``."""
+                ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_delete_dictionary_entry(
                 entry_id, return_usage=return_usage, request_options=request_options
@@ -832,7 +841,7 @@ class AsyncProofreading:
                 Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
                 Temporarily unable to serve the request (e.g. model servers saturated). Honor Retry-After and retry.
-                ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_grammar_check(body, request_options=request_options))
 
     async def sapling_list_custom_filters(
@@ -857,7 +866,8 @@ class AsyncProofreading:
                 when the cap resets at the next UTC midnight, its ``Retry-After`` states that actual reset, and the body
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). MCP
                 OAuth access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_list_custom_filters(
                 return_usage=return_usage, request_options=request_options
@@ -886,7 +896,8 @@ class AsyncProofreading:
                 when the cap resets at the next UTC midnight, its ``Retry-After`` states that actual reset, and the body
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). MCP
                 OAuth access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_list_custom_mappings(
                 return_usage=return_usage, request_options=request_options
@@ -916,7 +927,8 @@ class AsyncProofreading:
                 when the cap resets at the next UTC midnight, its ``Retry-After`` states that actual reset, and the body
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). MCP
                 OAuth access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_list_dictionary(
                 return_usage=return_usage, request_options=request_options
@@ -958,7 +970,7 @@ class AsyncProofreading:
                 ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only request over
                 the limit fails authentication instead (401), because the key cannot be read from the oversized body.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1EditsRejectResponseSaplingRejectEdit | Error | PaymentRequired1 | PayloadTooLarge1 |
+                ``ApiV1EditsRejectResponseSaplingRejectEditAnyOf | Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_reject_edit(edit_hash, body, request_options=request_options)
@@ -1001,8 +1013,8 @@ class AsyncProofreading:
                 retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent, the request
                 exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report persistent
                 occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model servers
-                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
-                RateLimited1 | RawError``."""
+                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_spellcheck(body, request_options=request_options))
 
     @property
@@ -1047,7 +1059,7 @@ class ProofreadingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1CustomFilterResponse1, SaplingAddCustomFilterErrorBody]:
+    ) -> ApiResult[ApiV1CustomFilterResponseSaplingAddCustomFilter, SaplingAddCustomFilterErrorBody]:
         """Suppress suggestions that change ``inp`` into ``out``. Note the request keys are ``inp``/``out`` while
         responses use ``input``/``output``.
 
@@ -1064,7 +1076,7 @@ class ProofreadingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict](body),
             auth_scheme=OptionalScheme(self._auth.bearer_auth),
-            decoder=json_decoder[ApiV1CustomFilterResponse1],
+            decoder=json_decoder[ApiV1CustomFilterResponseSaplingAddCustomFilter],
             error_mapper=sapling_add_custom_filter_error_mapper,
             request_options=request_options,
         )
@@ -1074,7 +1086,7 @@ class ProofreadingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1CustomMappingResponse1, SaplingAddCustomMappingErrorBody]:
+    ) -> ApiResult[ApiV1CustomMappingResponseSaplingAddCustomMapping, SaplingAddCustomMappingErrorBody]:
         """Suggest ``mapping`` whenever ``entry`` appears in checked text.
 
         Args:
@@ -1090,7 +1102,7 @@ class ProofreadingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict](body),
             auth_scheme=OptionalScheme(self._auth.bearer_auth),
-            decoder=json_decoder[ApiV1CustomMappingResponse1],
+            decoder=json_decoder[ApiV1CustomMappingResponseSaplingAddCustomMapping],
             error_mapper=sapling_add_custom_mapping_error_mapper,
             request_options=request_options,
         )
@@ -1100,7 +1112,7 @@ class ProofreadingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1DictionaryResponse1, SaplingAddDictionaryEntryErrorBody]:
+    ) -> ApiResult[ApiV1DictionaryResponseSaplingAddDictionaryEntry, SaplingAddDictionaryEntryErrorBody]:
         """Add a word the grammar and spelling checkers should accept.
 
         Args:
@@ -1116,7 +1128,7 @@ class ProofreadingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1DictionaryRequest | ApiV1DictionaryRequestDict](body),
             auth_scheme=OptionalScheme(self._auth.bearer_auth),
-            decoder=json_decoder[ApiV1DictionaryResponse1],
+            decoder=json_decoder[ApiV1DictionaryResponseSaplingAddDictionaryEntry],
             error_mapper=sapling_add_dictionary_entry_error_mapper,
             request_options=request_options,
         )
@@ -1393,7 +1405,7 @@ class AsyncProofreadingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1CustomFilterResponse1, SaplingAddCustomFilterErrorBody]:
+    ) -> ApiResult[ApiV1CustomFilterResponseSaplingAddCustomFilter, SaplingAddCustomFilterErrorBody]:
         """Suppress suggestions that change ``inp`` into ``out``. Note the request keys are ``inp``/``out`` while
         responses use ``input``/``output``.
 
@@ -1410,7 +1422,7 @@ class AsyncProofreadingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict](body),
             auth_scheme=AsyncOptionalScheme(self._auth.bearer_auth),
-            decoder=async_json_decoder[ApiV1CustomFilterResponse1],
+            decoder=async_json_decoder[ApiV1CustomFilterResponseSaplingAddCustomFilter],
             error_mapper=sapling_add_custom_filter_error_mapper,
             request_options=request_options,
         )
@@ -1420,7 +1432,7 @@ class AsyncProofreadingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1CustomMappingResponse1, SaplingAddCustomMappingErrorBody]:
+    ) -> ApiResult[ApiV1CustomMappingResponseSaplingAddCustomMapping, SaplingAddCustomMappingErrorBody]:
         """Suggest ``mapping`` whenever ``entry`` appears in checked text.
 
         Args:
@@ -1436,7 +1448,7 @@ class AsyncProofreadingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict](body),
             auth_scheme=AsyncOptionalScheme(self._auth.bearer_auth),
-            decoder=async_json_decoder[ApiV1CustomMappingResponse1],
+            decoder=async_json_decoder[ApiV1CustomMappingResponseSaplingAddCustomMapping],
             error_mapper=sapling_add_custom_mapping_error_mapper,
             request_options=request_options,
         )
@@ -1446,7 +1458,7 @@ class AsyncProofreadingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1DictionaryResponse1, SaplingAddDictionaryEntryErrorBody]:
+    ) -> ApiResult[ApiV1DictionaryResponseSaplingAddDictionaryEntry, SaplingAddDictionaryEntryErrorBody]:
         """Add a word the grammar and spelling checkers should accept.
 
         Args:
@@ -1462,7 +1474,7 @@ class AsyncProofreadingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1DictionaryRequest | ApiV1DictionaryRequestDict](body),
             auth_scheme=AsyncOptionalScheme(self._auth.bearer_auth),
-            decoder=async_json_decoder[ApiV1DictionaryResponse1],
+            decoder=async_json_decoder[ApiV1DictionaryResponseSaplingAddDictionaryEntry],
             error_mapper=sapling_add_dictionary_entry_error_mapper,
             request_options=request_options,
         )

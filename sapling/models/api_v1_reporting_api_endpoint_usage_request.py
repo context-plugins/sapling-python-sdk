@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.interval import IntervalOrStr
+from .enums.interval import Interval, IntervalOrStr
 
 
 class ApiV1ReportingApiEndpointUsageRequest(SdkBaseModel):
     end_days_back: int = 0
     """Window end, in days before today."""
 
-    interval: Optional[IntervalOrStr] = UNSET
+    interval: IntervalOrStr = Interval.DAILY
     key: Optional[str] = UNSET
     """Sapling API key. Required when no "Authorization: Bearer <key>" header is sent; when both are sent, the body key
     takes precedence over the header."""

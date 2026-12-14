@@ -14,6 +14,7 @@ class FieldModel(SdkBaseModel):
     """Hint that the field should be present; it is still reported missing rather than guessed."""
 
     type_: Optional[TypeOrStr] = Field(default=UNSET, alias="type")
+    """Value type (default string). "date" is returned as YYYY-MM-DD; "list" is a list of strings."""
 
 
 class FieldModelDict(TypedDict):

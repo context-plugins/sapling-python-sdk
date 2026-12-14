@@ -16,7 +16,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1EditsAcceptResponse`
 - **Returns (raw)**: `ApiResult[ApiV1EditsAcceptResponse, SaplingAcceptEditErrorBody]`
 - **Error**: `SaplingAcceptEditErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV1EditsAcceptResponseSaplingAcceptEdit` [400] · `Error` [401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf` [400] · `Error` [401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -24,10 +24,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1EditsAcceptRequestDict` | `sapling/models/api_v1_edits_accept_request.py` |
 | `ApiV1EditsAcceptResponse` | `sapling/models/api_v1_edits_accept_response.py` |
 | `SaplingAcceptEditErrorBody` | `sapling/errors/sapling_accept_edit_error.py` |
-| `ApiV1EditsAcceptResponseSaplingAcceptEdit` | `sapling/models/unions/api_v1_edits_accept_response_sapling_accept_edit.py` |
+| `ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf` | `sapling/models/unions/api_v1_edits_accept_response_sapling_accept_edit_any_of.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.proofreading.sapling_add_custom_filter
 
@@ -36,20 +36,20 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def sapling_add_custom_filter(body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1CustomFilterResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1CustomFilterResponse1, SaplingAddCustomFilterErrorBody]`
+- **Returns (parsed)**: `ApiV1CustomFilterResponseSaplingAddCustomFilter`
+- **Returns (raw)**: `ApiResult[ApiV1CustomFilterResponseSaplingAddCustomFilter, SaplingAddCustomFilterErrorBody]`
 - **Error**: `SaplingAddCustomFilterErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1CustomFilterRequest` | `sapling/models/api_v1_custom_filter_request.py` |
 | `ApiV1CustomFilterRequestDict` | `sapling/models/api_v1_custom_filter_request.py` |
-| `ApiV1CustomFilterResponse1` | `sapling/models/api_v1_custom_filter_response1.py` |
+| `ApiV1CustomFilterResponseSaplingAddCustomFilter` | `sapling/models/api_v1_custom_filter_response_sapling_add_custom_filter.py` |
 | `SaplingAddCustomFilterErrorBody` | `sapling/errors/sapling_add_custom_filter_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.proofreading.sapling_add_custom_mapping
 
@@ -58,20 +58,20 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def sapling_add_custom_mapping(body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1CustomMappingResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1CustomMappingResponse1, SaplingAddCustomMappingErrorBody]`
+- **Returns (parsed)**: `ApiV1CustomMappingResponseSaplingAddCustomMapping`
+- **Returns (raw)**: `ApiResult[ApiV1CustomMappingResponseSaplingAddCustomMapping, SaplingAddCustomMappingErrorBody]`
 - **Error**: `SaplingAddCustomMappingErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1CustomMappingRequest` | `sapling/models/api_v1_custom_mapping_request.py` |
 | `ApiV1CustomMappingRequestDict` | `sapling/models/api_v1_custom_mapping_request.py` |
-| `ApiV1CustomMappingResponse1` | `sapling/models/api_v1_custom_mapping_response1.py` |
+| `ApiV1CustomMappingResponseSaplingAddCustomMapping` | `sapling/models/api_v1_custom_mapping_response_sapling_add_custom_mapping.py` |
 | `SaplingAddCustomMappingErrorBody` | `sapling/errors/sapling_add_custom_mapping_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.proofreading.sapling_add_dictionary_entry
 
@@ -80,20 +80,20 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def sapling_add_dictionary_entry(body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1DictionaryResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1DictionaryResponse1, SaplingAddDictionaryEntryErrorBody]`
+- **Returns (parsed)**: `ApiV1DictionaryResponseSaplingAddDictionaryEntry`
+- **Returns (raw)**: `ApiResult[ApiV1DictionaryResponseSaplingAddDictionaryEntry, SaplingAddDictionaryEntryErrorBody]`
 - **Error**: `SaplingAddDictionaryEntryErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1DictionaryRequest` | `sapling/models/api_v1_dictionary_request.py` |
 | `ApiV1DictionaryRequestDict` | `sapling/models/api_v1_dictionary_request.py` |
-| `ApiV1DictionaryResponse1` | `sapling/models/api_v1_dictionary_response1.py` |
+| `ApiV1DictionaryResponseSaplingAddDictionaryEntry` | `sapling/models/api_v1_dictionary_response_sapling_add_dictionary_entry.py` |
 | `SaplingAddDictionaryEntryErrorBody` | `sapling/errors/sapling_add_dictionary_entry_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.proofreading.sapling_delete_custom_filter
 
@@ -105,13 +105,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `None`
 - **Returns (raw)**: `ApiResult[None, SaplingDeleteCustomFilterErrorBody]`
 - **Error**: `SaplingDeleteCustomFilterErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `SaplingDeleteCustomFilterErrorBody` | `sapling/errors/sapling_delete_custom_filter_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.proofreading.sapling_delete_custom_mapping
 
@@ -123,13 +123,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `None`
 - **Returns (raw)**: `ApiResult[None, SaplingDeleteCustomMappingErrorBody]`
 - **Error**: `SaplingDeleteCustomMappingErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `SaplingDeleteCustomMappingErrorBody` | `sapling/errors/sapling_delete_custom_mapping_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.proofreading.sapling_delete_dictionary_entry
 
@@ -141,13 +141,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `None`
 - **Returns (raw)**: `ApiResult[None, SaplingDeleteDictionaryEntryErrorBody]`
 - **Error**: `SaplingDeleteDictionaryEntryErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `SaplingDeleteDictionaryEntryErrorBody` | `sapling/errors/sapling_delete_dictionary_entry_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.proofreading.sapling_grammar_check
 
@@ -159,7 +159,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1EditsResponse`
 - **Returns (raw)**: `ApiResult[ApiV1EditsResponse, SaplingGrammarCheckErrorBody]`
 - **Error**: `SaplingGrammarCheckErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -168,9 +168,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1EditsResponse` | `sapling/models/api_v1_edits_response.py` |
 | `SaplingGrammarCheckErrorBody` | `sapling/errors/sapling_grammar_check_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 
 ### client.proofreading.sapling_list_custom_filters
 
@@ -181,14 +181,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1CustomFilterResponse`
 - **Returns (raw)**: `ApiResult[ApiV1CustomFilterResponse, SaplingListCustomFiltersErrorBody]`
 - **Error**: `SaplingListCustomFiltersErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1CustomFilterResponse` | `sapling/models/api_v1_custom_filter_response.py` |
 | `SaplingListCustomFiltersErrorBody` | `sapling/errors/sapling_list_custom_filters_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.proofreading.sapling_list_custom_mappings
 
@@ -199,14 +199,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1CustomMappingResponse`
 - **Returns (raw)**: `ApiResult[ApiV1CustomMappingResponse, SaplingListCustomMappingsErrorBody]`
 - **Error**: `SaplingListCustomMappingsErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1CustomMappingResponse` | `sapling/models/api_v1_custom_mapping_response.py` |
 | `SaplingListCustomMappingsErrorBody` | `sapling/errors/sapling_list_custom_mappings_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.proofreading.sapling_list_dictionary
 
@@ -217,14 +217,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `list[ApiV1DictionaryResponse]`
 - **Returns (raw)**: `ApiResult[list[ApiV1DictionaryResponse], SaplingListDictionaryErrorBody]`
 - **Error**: `SaplingListDictionaryErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1DictionaryResponse` | `sapling/models/api_v1_dictionary_response.py` |
 | `SaplingListDictionaryErrorBody` | `sapling/errors/sapling_list_dictionary_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.proofreading.sapling_reject_edit
 
@@ -236,7 +236,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1EditsRejectResponse`
 - **Returns (raw)**: `ApiResult[ApiV1EditsRejectResponse, SaplingRejectEditErrorBody]`
 - **Error**: `SaplingRejectEditErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV1EditsRejectResponseSaplingRejectEdit` [400] · `Error` [401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `ApiV1EditsRejectResponseSaplingRejectEditAnyOf` [400] · `Error` [401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -244,10 +244,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1EditsRejectRequestDict` | `sapling/models/api_v1_edits_reject_request.py` |
 | `ApiV1EditsRejectResponse` | `sapling/models/api_v1_edits_reject_response.py` |
 | `SaplingRejectEditErrorBody` | `sapling/errors/sapling_reject_edit_error.py` |
-| `ApiV1EditsRejectResponseSaplingRejectEdit` | `sapling/models/unions/api_v1_edits_reject_response_sapling_reject_edit.py` |
+| `ApiV1EditsRejectResponseSaplingRejectEditAnyOf` | `sapling/models/unions/api_v1_edits_reject_response_sapling_reject_edit_any_of.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.proofreading.sapling_spellcheck
 
@@ -259,7 +259,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1SpellcheckResponse`
 - **Returns (raw)**: `ApiResult[ApiV1SpellcheckResponse, SaplingSpellcheckErrorBody]`
 - **Error**: `SaplingSpellcheckErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -268,7 +268,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1SpellcheckResponse` | `sapling/models/api_v1_spellcheck_response.py` |
 | `SaplingSpellcheckErrorBody` | `sapling/errors/sapling_spellcheck_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type11 import Type11OrStr
+from .enums.type_api_v1_pii_request import TypeApiV1PiiRequestOrStr
 
 
 class ApiV1PiiRequest(SdkBaseModel):
@@ -25,7 +25,7 @@ class ApiV1PiiRequest(SdkBaseModel):
     text: str
     """The text to scan. Offsets in the response refer to this exact string, so pass raw text (not HTML)."""
 
-    types: Optional[list[Type11OrStr]] = UNSET
+    types: Optional[list[TypeApiV1PiiRequestOrStr]] = UNSET
     """Restrict detection to these PII types. Defaults to all deterministic types; person, organization, and location
     run only when listed here explicitly."""
 
@@ -35,4 +35,4 @@ class ApiV1PiiRequestDict(TypedDict):
     redact: NotRequired[bool]
     return_usage: NotRequired[bool]
     text: str
-    types: NotRequired[list[Type11OrStr]]
+    types: NotRequired[list[TypeApiV1PiiRequestOrStr]]

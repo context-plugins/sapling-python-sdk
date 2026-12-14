@@ -35,28 +35,33 @@ from ..errors.sapling_ner_error import SaplingNerErrorBody, sapling_ner_error_ma
 from ..errors.sapling_profanity_error import SaplingProfanityErrorBody, sapling_profanity_error_mapper
 from ..errors.sapling_safety_error import SaplingSafetyErrorBody, sapling_safety_error_mapper
 from ..models.api_v1_aidetect_response import ApiV1AidetectResponse
-from ..models.api_v1_classify_response import ApiV1ClassifyResponse
 from ..models.api_v1_docx_aidetect_response import ApiV1DocxAidetectResponse
 from ..models.api_v1_file_aidetect_response import ApiV1FileAidetectResponse
+from ..models.api_v1_langdetect_response import ApiV1LangdetectResponse
+from ..models.api_v1_ner_response import ApiV1NerResponse
 from ..models.api_v1_pdf_aidetect_response import ApiV1PdfAidetectResponse
 from ..models.api_v1_pii_request import ApiV1PiiRequest, ApiV1PiiRequestDict
+from ..models.api_v1_pii_response import ApiV1PiiResponse
+from ..models.api_v1_profanity_request import ApiV1ProfanityRequest, ApiV1ProfanityRequestDict
 from ..models.api_v1_profanity_response import ApiV1ProfanityResponse
-from ..models.api_v1_sentiment_request import ApiV1SentimentRequest, ApiV1SentimentRequestDict
-from ..models.api_v1_sentiment_response import ApiV1SentimentResponse
+from ..models.api_v1_safety_response import ApiV1SafetyResponse
 from ..models.api_v1_url_aidetect_request import ApiV1UrlAidetectRequest, ApiV1UrlAidetectRequestDict
 from ..models.api_v1_url_aidetect_response import ApiV1UrlAidetectResponse
-from ..models.unions.api_v1_aidetect_request_sapling_ai_detect import (
-    ApiV1AidetectRequestSaplingAiDetect,
-    ApiV1AidetectRequestSaplingAiDetectDict,
+from ..models.unions.api_v1_aidetect_request_sapling_ai_detect_one_of import (
+    ApiV1AidetectRequestSaplingAiDetectOneOf,
+    ApiV1AidetectRequestSaplingAiDetectOneOfDict,
 )
-from ..models.unions.api_v1_langdetect_request_sapling_detect_language import (
-    ApiV1LangdetectRequestSaplingDetectLanguage,
-    ApiV1LangdetectRequestSaplingDetectLanguageDict,
+from ..models.unions.api_v1_langdetect_request_sapling_detect_language_one_of import (
+    ApiV1LangdetectRequestSaplingDetectLanguageOneOf,
+    ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict,
 )
-from ..models.unions.api_v1_ner_request_sapling_ner import ApiV1NerRequestSaplingNer, ApiV1NerRequestSaplingNerDict
-from ..models.unions.api_v1_safety_request_sapling_safety import (
-    ApiV1SafetyRequestSaplingSafety,
-    ApiV1SafetyRequestSaplingSafetyDict,
+from ..models.unions.api_v1_ner_request_sapling_ner_one_of import (
+    ApiV1NerRequestSaplingNerOneOf,
+    ApiV1NerRequestSaplingNerOneOfDict,
+)
+from ..models.unions.api_v1_safety_request_sapling_safety_one_of import (
+    ApiV1SafetyRequestSaplingSafetyOneOf,
+    ApiV1SafetyRequestSaplingSafetyOneOfDict,
 )
 from ..server.server import Server
 
@@ -67,7 +72,7 @@ class Detection:
 
     def sapling_ai_detect(
         self,
-        body: ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict,
+        body: ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1AidetectResponse:
@@ -108,8 +113,8 @@ class Detection:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_ai_detect(body, request_options=request_options))
 
     def sapling_ai_detect_url(
@@ -156,7 +161,7 @@ class Detection:
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
                 The URL could not be fetched (timeout or connection failure); safe to retry later. Temporarily unable to
                 serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_ai_detect_url(body, request_options=request_options))
 
     def sapling_aidetect_docx(
@@ -206,7 +211,8 @@ class Detection:
                 are not accepted by this operation; send an API key. The uploaded file is over 30MB. Body: {"error":
                 "<reason>"}. Too many uploads in the last minute. No Retry-After or rate-limit headers are sent; back
                 off and retry. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                is ``ApiV1DocxAidetect400ErrorSaplingAidetectDocx | Error | PaymentRequiredModel |
+                ApiV1DocxAidetect413ErrorSaplingAidetectDocx | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_aidetect_docx(
                 file,
@@ -270,8 +276,9 @@ class Detection:
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. The uploaded file is over 30MB. Body: {"error": "<reason>"}. Too many uploads in the last
                 minute. No Retry-After or rate-limit headers are sent; back off and retry. Unexpected server error.
-                Report persistent occurrences to support@sapling.ai. ``error`` is ``ApiV1FileExtract413Error1 | Error |
-                PaymentRequired1 | RawError``."""
+                Report persistent occurrences to support@sapling.ai. ``error`` is
+                ``ApiV1FileAidetect400ErrorSaplingAidetectFile | Error | PaymentRequiredModel |
+                ApiV1FileAidetect413ErrorSaplingAidetectFile | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_aidetect_file(
                 file,
@@ -330,7 +337,8 @@ class Detection:
                 are not accepted by this operation; send an API key. The uploaded file is over 30MB. Body: {"error":
                 "<reason>"}. Too many uploads in the last minute. No Retry-After or rate-limit headers are sent; back
                 off and retry. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                is ``ApiV1PdfAidetect400ErrorSaplingAidetectPdf | Error | PaymentRequiredModel |
+                ApiV1PdfAidetect413ErrorSaplingAidetectPdf | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_aidetect_pdf(
                 file,
@@ -344,10 +352,10 @@ class Detection:
 
     def sapling_detect_language(
         self,
-        body: ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict,
+        body: ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1LangdetectResponse:
         """Detect the language a text is written in. Returns an ISO 639-1 code, a confidence value, reliable (the
         recommended threshold: true when the confidence is high and the text has enough letters; short inputs like "OK"
         are never reliable) and script, the dominant writing system as an ISO 15924 code (e.g. Latn, Cyrl, Hani, Jpan).
@@ -376,13 +384,13 @@ class Detection:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | RateLimited1
-                | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_detect_language(body, request_options=request_options))
 
     def sapling_detect_pii(
         self, body: ApiV1PiiRequest | ApiV1PiiRequestDict, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiV1SentimentResponse:
+    ) -> ApiV1PiiResponse:
         """Detect personally identifiable information (emails, phone numbers, US SSNs, credit card numbers, IP
         addresses, IBANs, US bank routing numbers) in a text. Detection of those types is deterministic (regex +
         checksum validation, no ML), and every entity comes with exact character offsets (start/end) into the submitted
@@ -417,15 +425,15 @@ class Detection:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_detect_pii(body, request_options=request_options))
 
     def sapling_ner(
         self,
-        body: ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict,
+        body: ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1NerResponse:
         """Find named entities in a text — people, organizations, locations, dates, times, money amounts, percentages,
         quantities, products, events — with character spans. Returns entities (each with its verbatim text, type, and
         start/end offsets into the exact submitted text) and types (the distinct types found). Every entity is a span
@@ -461,12 +469,12 @@ class Detection:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_ner(body, request_options=request_options))
 
     def sapling_profanity(
         self,
-        body: ApiV1SentimentRequest | ApiV1SentimentRequestDict,
+        body: ApiV1ProfanityRequest | ApiV1ProfanityRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1ProfanityResponse:
@@ -492,15 +500,15 @@ class Detection:
                 operation; send an API key. Rate limited. Wait retry_after seconds (also in the Retry-After header) and
                 retry. If retry_after is absent, the request exceeds the bucket capacity and can never succeed
                 unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RateLimited1 | RawError``."""
+                ``Error | PaymentRequiredModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_profanity(body, request_options=request_options))
 
     def sapling_safety(
         self,
-        body: ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict,
+        body: ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1SafetyResponse:
         """Score a text for unsafe content across seven categories — toxicity, profanity, harassment, hate_speech,
         self_harm, sexual, violence — each as a 0-1 probability. Returns scores (all seven), flagged (whether any
         category reached the threshold, default 0.5) and flagged_categories. With spans=true, also returns spans: the
@@ -535,8 +543,8 @@ class Detection:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_safety(body, request_options=request_options))
 
     @property
@@ -550,7 +558,7 @@ class AsyncDetection:
 
     async def sapling_ai_detect(
         self,
-        body: ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict,
+        body: ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1AidetectResponse:
@@ -591,8 +599,8 @@ class AsyncDetection:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_ai_detect(body, request_options=request_options))
 
     async def sapling_ai_detect_url(
@@ -639,7 +647,7 @@ class AsyncDetection:
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
                 The URL could not be fetched (timeout or connection failure); safe to retry later. Temporarily unable to
                 serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_ai_detect_url(body, request_options=request_options))
 
     async def sapling_aidetect_docx(
@@ -689,7 +697,8 @@ class AsyncDetection:
                 are not accepted by this operation; send an API key. The uploaded file is over 30MB. Body: {"error":
                 "<reason>"}. Too many uploads in the last minute. No Retry-After or rate-limit headers are sent; back
                 off and retry. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                is ``ApiV1DocxAidetect400ErrorSaplingAidetectDocx | Error | PaymentRequiredModel |
+                ApiV1DocxAidetect413ErrorSaplingAidetectDocx | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_aidetect_docx(
                 file,
@@ -753,8 +762,9 @@ class AsyncDetection:
                 also distinguishes the two cases). MCP OAuth access tokens are not accepted by this operation; send an
                 API key. The uploaded file is over 30MB. Body: {"error": "<reason>"}. Too many uploads in the last
                 minute. No Retry-After or rate-limit headers are sent; back off and retry. Unexpected server error.
-                Report persistent occurrences to support@sapling.ai. ``error`` is ``ApiV1FileExtract413Error1 | Error |
-                PaymentRequired1 | RawError``."""
+                Report persistent occurrences to support@sapling.ai. ``error`` is
+                ``ApiV1FileAidetect400ErrorSaplingAidetectFile | Error | PaymentRequiredModel |
+                ApiV1FileAidetect413ErrorSaplingAidetectFile | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_aidetect_file(
                 file,
@@ -813,7 +823,8 @@ class AsyncDetection:
                 are not accepted by this operation; send an API key. The uploaded file is over 30MB. Body: {"error":
                 "<reason>"}. Too many uploads in the last minute. No Retry-After or rate-limit headers are sent; back
                 off and retry. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error``
-                is ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                is ``ApiV1PdfAidetect400ErrorSaplingAidetectPdf | Error | PaymentRequiredModel |
+                ApiV1PdfAidetect413ErrorSaplingAidetectPdf | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_aidetect_pdf(
                 file,
@@ -827,10 +838,10 @@ class AsyncDetection:
 
     async def sapling_detect_language(
         self,
-        body: ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict,
+        body: ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1LangdetectResponse:
         """Detect the language a text is written in. Returns an ISO 639-1 code, a confidence value, reliable (the
         recommended threshold: true when the confidence is high and the text has enough letters; short inputs like "OK"
         are never reliable) and script, the dominant writing system as an ISO 15924 code (e.g. Latn, Cyrl, Hani, Jpan).
@@ -859,13 +870,13 @@ class AsyncDetection:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | RateLimited1
-                | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_detect_language(body, request_options=request_options))
 
     async def sapling_detect_pii(
         self, body: ApiV1PiiRequest | ApiV1PiiRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiV1SentimentResponse:
+    ) -> ApiV1PiiResponse:
         """Detect personally identifiable information (emails, phone numbers, US SSNs, credit card numbers, IP
         addresses, IBANs, US bank routing numbers) in a text. Detection of those types is deterministic (regex +
         checksum validation, no ML), and every entity comes with exact character offsets (start/end) into the submitted
@@ -900,15 +911,15 @@ class AsyncDetection:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_detect_pii(body, request_options=request_options))
 
     async def sapling_ner(
         self,
-        body: ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict,
+        body: ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1NerResponse:
         """Find named entities in a text — people, organizations, locations, dates, times, money amounts, percentages,
         quantities, products, events — with character spans. Returns entities (each with its verbatim text, type, and
         start/end offsets into the exact submitted text) and types (the distinct types found). Every entity is a span
@@ -944,12 +955,12 @@ class AsyncDetection:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_ner(body, request_options=request_options))
 
     async def sapling_profanity(
         self,
-        body: ApiV1SentimentRequest | ApiV1SentimentRequestDict,
+        body: ApiV1ProfanityRequest | ApiV1ProfanityRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1ProfanityResponse:
@@ -975,15 +986,15 @@ class AsyncDetection:
                 operation; send an API key. Rate limited. Wait retry_after seconds (also in the Retry-After header) and
                 retry. If retry_after is absent, the request exceeds the bucket capacity and can never succeed
                 unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``Error | PaymentRequired1 | RateLimited1 | RawError``."""
+                ``Error | PaymentRequiredModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_profanity(body, request_options=request_options))
 
     async def sapling_safety(
         self,
-        body: ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict,
+        body: ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1SafetyResponse:
         """Score a text for unsafe content across seven categories — toxicity, profanity, harassment, hate_speech,
         self_harm, sexual, violence — each as a 0-1 probability. Returns scores (all seven), flagged (whether any
         category reached the threshold, default 0.5) and flagged_categories. With spans=true, also returns spans: the
@@ -1018,8 +1029,8 @@ class AsyncDetection:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_safety(body, request_options=request_options))
 
     @property
@@ -1030,7 +1041,7 @@ class AsyncDetection:
 class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def sapling_ai_detect(
         self,
-        body: ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict,
+        body: ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1AidetectResponse, SaplingAiDetectErrorBody]:
@@ -1055,7 +1066,9 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="POST",
             url_template=self._server.default("/api/v1/aidetect"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict](body),
+            body=json_body[ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict](
+                body
+            ),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=json_decoder[ApiV1AidetectResponse],
             error_mapper=sapling_ai_detect_error_mapper,
@@ -1130,7 +1143,7 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/docx-aidetect"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1181,7 +1194,7 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/file-aidetect"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1228,7 +1241,7 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/pdf-aidetect"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1243,10 +1256,10 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
     def sapling_detect_language(
         self,
-        body: ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict,
+        body: ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingDetectLanguageErrorBody]:
+    ) -> ApiResult[ApiV1LangdetectResponse, SaplingDetectLanguageErrorBody]:
         """Detect the language a text is written in. Returns an ISO 639-1 code, a confidence value, reliable (the
         recommended threshold: true when the confidence is high and the text has enough letters; short inputs like "OK"
         are never reliable) and script, the dominant writing system as an ISO 15924 code (e.g. Latn, Cyrl, Hani, Jpan).
@@ -1263,17 +1276,17 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/api/v1/langdetect"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[
-                ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict
+                ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict
             ](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1ClassifyResponse],
+            decoder=json_decoder[ApiV1LangdetectResponse],
             error_mapper=sapling_detect_language_error_mapper,
             request_options=request_options,
         )
 
     def sapling_detect_pii(
         self, body: ApiV1PiiRequest | ApiV1PiiRequestDict, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[ApiV1SentimentResponse, SaplingDetectPiiErrorBody]:
+    ) -> ApiResult[ApiV1PiiResponse, SaplingDetectPiiErrorBody]:
         """Detect personally identifiable information (emails, phone numbers, US SSNs, credit card numbers, IP
         addresses, IBANs, US bank routing numbers) in a text. Detection of those types is deterministic (regex +
         checksum validation, no ML), and every entity comes with exact character offsets (start/end) into the submitted
@@ -1295,17 +1308,17 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1PiiRequest | ApiV1PiiRequestDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1SentimentResponse],
+            decoder=json_decoder[ApiV1PiiResponse],
             error_mapper=sapling_detect_pii_error_mapper,
             request_options=request_options,
         )
 
     def sapling_ner(
         self,
-        body: ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict,
+        body: ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingNerErrorBody]:
+    ) -> ApiResult[ApiV1NerResponse, SaplingNerErrorBody]:
         """Find named entities in a text — people, organizations, locations, dates, times, money amounts, percentages,
         quantities, products, events — with character spans. Returns entities (each with its verbatim text, type, and
         start/end offsets into the exact submitted text) and types (the distinct types found). Every entity is a span
@@ -1325,16 +1338,16 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="POST",
             url_template=self._server.default("/api/v1/ner"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict](body),
+            body=json_body[ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1ClassifyResponse],
+            decoder=json_decoder[ApiV1NerResponse],
             error_mapper=sapling_ner_error_mapper,
             request_options=request_options,
         )
 
     def sapling_profanity(
         self,
-        body: ApiV1SentimentRequest | ApiV1SentimentRequestDict,
+        body: ApiV1ProfanityRequest | ApiV1ProfanityRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1ProfanityResponse, SaplingProfanityErrorBody]:
@@ -1351,7 +1364,7 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="POST",
             url_template=self._server.default("/api/v1/profanity"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SentimentRequest | ApiV1SentimentRequestDict](body),
+            body=json_body[ApiV1ProfanityRequest | ApiV1ProfanityRequestDict](body),
             auth_scheme=OptionalScheme(self._auth.bearer_auth),
             decoder=json_decoder[ApiV1ProfanityResponse],
             error_mapper=sapling_profanity_error_mapper,
@@ -1360,10 +1373,10 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
     def sapling_safety(
         self,
-        body: ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict,
+        body: ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingSafetyErrorBody]:
+    ) -> ApiResult[ApiV1SafetyResponse, SaplingSafetyErrorBody]:
         """Score a text for unsafe content across seven categories — toxicity, profanity, harassment, hate_speech,
         self_harm, sexual, violence — each as a 0-1 probability. Returns scores (all seven), flagged (whether any
         category reached the threshold, default 0.5) and flagged_categories. With spans=true, also returns spans: the
@@ -1382,9 +1395,9 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="POST",
             url_template=self._server.default("/api/v1/safety"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict](body),
+            body=json_body[ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1ClassifyResponse],
+            decoder=json_decoder[ApiV1SafetyResponse],
             error_mapper=sapling_safety_error_mapper,
             request_options=request_options,
         )
@@ -1393,7 +1406,7 @@ class DetectionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def sapling_ai_detect(
         self,
-        body: ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict,
+        body: ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1AidetectResponse, SaplingAiDetectErrorBody]:
@@ -1418,7 +1431,9 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="POST",
             url_template=self._server.default("/api/v1/aidetect"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict](body),
+            body=json_body[ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict](
+                body
+            ),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=async_json_decoder[ApiV1AidetectResponse],
             error_mapper=sapling_ai_detect_error_mapper,
@@ -1493,7 +1508,7 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/docx-aidetect"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1544,7 +1559,7 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/file-aidetect"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1591,7 +1606,7 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/pdf-aidetect"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1606,10 +1621,10 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
 
     async def sapling_detect_language(
         self,
-        body: ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict,
+        body: ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingDetectLanguageErrorBody]:
+    ) -> ApiResult[ApiV1LangdetectResponse, SaplingDetectLanguageErrorBody]:
         """Detect the language a text is written in. Returns an ISO 639-1 code, a confidence value, reliable (the
         recommended threshold: true when the confidence is high and the text has enough letters; short inputs like "OK"
         are never reliable) and script, the dominant writing system as an ISO 15924 code (e.g. Latn, Cyrl, Hani, Jpan).
@@ -1626,17 +1641,17 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/api/v1/langdetect"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[
-                ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict
+                ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict
             ](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1ClassifyResponse],
+            decoder=async_json_decoder[ApiV1LangdetectResponse],
             error_mapper=sapling_detect_language_error_mapper,
             request_options=request_options,
         )
 
     async def sapling_detect_pii(
         self, body: ApiV1PiiRequest | ApiV1PiiRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[ApiV1SentimentResponse, SaplingDetectPiiErrorBody]:
+    ) -> ApiResult[ApiV1PiiResponse, SaplingDetectPiiErrorBody]:
         """Detect personally identifiable information (emails, phone numbers, US SSNs, credit card numbers, IP
         addresses, IBANs, US bank routing numbers) in a text. Detection of those types is deterministic (regex +
         checksum validation, no ML), and every entity comes with exact character offsets (start/end) into the submitted
@@ -1658,17 +1673,17 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1PiiRequest | ApiV1PiiRequestDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1SentimentResponse],
+            decoder=async_json_decoder[ApiV1PiiResponse],
             error_mapper=sapling_detect_pii_error_mapper,
             request_options=request_options,
         )
 
     async def sapling_ner(
         self,
-        body: ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict,
+        body: ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingNerErrorBody]:
+    ) -> ApiResult[ApiV1NerResponse, SaplingNerErrorBody]:
         """Find named entities in a text — people, organizations, locations, dates, times, money amounts, percentages,
         quantities, products, events — with character spans. Returns entities (each with its verbatim text, type, and
         start/end offsets into the exact submitted text) and types (the distinct types found). Every entity is a span
@@ -1688,16 +1703,16 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="POST",
             url_template=self._server.default("/api/v1/ner"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict](body),
+            body=json_body[ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1ClassifyResponse],
+            decoder=async_json_decoder[ApiV1NerResponse],
             error_mapper=sapling_ner_error_mapper,
             request_options=request_options,
         )
 
     async def sapling_profanity(
         self,
-        body: ApiV1SentimentRequest | ApiV1SentimentRequestDict,
+        body: ApiV1ProfanityRequest | ApiV1ProfanityRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1ProfanityResponse, SaplingProfanityErrorBody]:
@@ -1714,7 +1729,7 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="POST",
             url_template=self._server.default("/api/v1/profanity"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SentimentRequest | ApiV1SentimentRequestDict](body),
+            body=json_body[ApiV1ProfanityRequest | ApiV1ProfanityRequestDict](body),
             auth_scheme=AsyncOptionalScheme(self._auth.bearer_auth),
             decoder=async_json_decoder[ApiV1ProfanityResponse],
             error_mapper=sapling_profanity_error_mapper,
@@ -1723,10 +1738,10 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
 
     async def sapling_safety(
         self,
-        body: ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict,
+        body: ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingSafetyErrorBody]:
+    ) -> ApiResult[ApiV1SafetyResponse, SaplingSafetyErrorBody]:
         """Score a text for unsafe content across seven categories — toxicity, profanity, harassment, hate_speech,
         self_harm, sexual, violence — each as a 0-1 probability. Returns scores (all seven), flagged (whether any
         category reached the threshold, default 0.5) and flagged_categories. With spans=true, also returns spans: the
@@ -1745,9 +1760,9 @@ class AsyncDetectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="POST",
             url_template=self._server.default("/api/v1/safety"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict](body),
+            body=json_body[ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1ClassifyResponse],
+            decoder=async_json_decoder[ApiV1SafetyResponse],
             error_mapper=sapling_safety_error_mapper,
             request_options=request_options,
         )

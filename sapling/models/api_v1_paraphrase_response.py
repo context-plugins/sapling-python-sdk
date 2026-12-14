@@ -3,15 +3,17 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .result11 import Result11, Result11Dict
-from .usage_variant_qtdtqd import UsageVariantQtdtqd, UsageVariantQtdtqdDict
+from .result_with_hash import ResultWithHash, ResultWithHashDict
+from .usage import Usage, UsageDict
 
 
 class ApiV1ParaphraseResponse(SdkBaseModel):
-    results: Optional[list[Result11]] = UNSET
-    usage: Optional[UsageVariantQtdtqd] = UNSET
+    results: Optional[list[ResultWithHash]] = UNSET
+    usage: Optional[Usage] = UNSET
+    """Present only when the request sent return_usage: true. characters is the billable character count the request
+    submitted; see the return_usage request field for the exact semantics."""
 
 
 class ApiV1ParaphraseResponseDict(TypedDict):
-    results: NotRequired[list[Result11Dict]]
-    usage: NotRequired[UsageVariantQtdtqdDict]
+    results: NotRequired[list[ResultWithHashDict]]
+    usage: NotRequired[UsageDict]

@@ -7,7 +7,7 @@ from .enums.low_confidence_reason import LowConfidenceReasonOrStr
 from .enums.verdict import VerdictOrStr
 from .segment import Segment, SegmentDict
 from .sentence_score import SentenceScore, SentenceScoreDict
-from .usage_variant_qtdtqd import UsageVariantQtdtqd, UsageVariantQtdtqdDict
+from .usage import Usage, UsageDict
 
 
 class ApiV1PdfAidetectResponse(SdkBaseModel):
@@ -29,8 +29,14 @@ class ApiV1PdfAidetectResponse(SdkBaseModel):
 
     sentence_scores: Optional[list[SentenceScore]] = UNSET
     text: Optional[str] = UNSET
-    usage: Optional[UsageVariantQtdtqd] = UNSET
+    usage: Optional[Usage] = UNSET
+    """Present only when the request sent return_usage: true. characters is the billable character count the request
+    submitted; see the return_usage request field for the exact semantics."""
+
     verdict: Optional[VerdictOrStr] = UNSET
+    """Plain-language summary: mixed when part of the text scores as AI (ai_fraction >= 0.2) or the overall score is >=
+    0.5 with less than 80% of the text scoring as AI. Absent if the text could not be scored."""
+
     version: Optional[str] = UNSET
 
 
@@ -43,6 +49,6 @@ class ApiV1PdfAidetectResponseDict(TypedDict):
     segments: NotRequired[list[SegmentDict]]
     sentence_scores: NotRequired[list[SentenceScoreDict]]
     text: NotRequired[str]
-    usage: NotRequired[UsageVariantQtdtqdDict]
+    usage: NotRequired[UsageDict]
     verdict: NotRequired[VerdictOrStr]
     version: NotRequired[str]

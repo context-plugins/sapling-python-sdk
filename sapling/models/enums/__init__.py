@@ -1,39 +1,36 @@
 from .category import Category, CategoryOrStr
-from .content_type import ContentType, ContentTypeOrStr
 from .formality import Formality, FormalityOrStr
 from .interval import Interval, IntervalOrStr
-from .label2 import Label2, Label2OrInt
+from .label_sapling_detection_api import LabelSaplingDetectionApi, LabelSaplingDetectionApiOrInt
 from .length import Length, LengthOrStr
-from .length1 import Length1, Length1OrStr
+from .length_api_v1_summarize_request import LengthApiV1SummarizeRequest, LengthApiV1SummarizeRequestOrStr
 from .low_confidence_reason import LowConfidenceReason, LowConfidenceReasonOrStr
 from .mapping_model import MappingModel, MappingModelOrStr
 from .msg import Msg, MsgOrStr
 from .reading_level import ReadingLevel, ReadingLevelOrStr
 from .reason import Reason, ReasonOrStr
 from .report_skip_reason import ReportSkipReason, ReportSkipReasonOrStr
-from .result1 import Result1, Result1OrStr
+from .result_sapling_generation_api import ResultSaplingGenerationApi, ResultSaplingGenerationApiOrStr
 from .tense_mapping import TenseMapping, TenseMappingOrStr
 from .tone_mapping import ToneMapping, ToneMappingOrStr
 from .type import Type, TypeOrStr
-from .type1 import Type1, Type1OrStr
-from .type11 import Type11, Type11OrStr
+from .type_api_v1_pii_request import TypeApiV1PiiRequest, TypeApiV1PiiRequestOrStr
+from .type_sapling_detection_api import TypeSaplingDetectionApi, TypeSaplingDetectionApiOrStr
 from .variety import Variety, VarietyOrStr
 from .verdict import Verdict, VerdictOrStr
 
 __all__ = [
     "Category",
     "CategoryOrStr",
-    "ContentType",
-    "ContentTypeOrStr",
     "Formality",
     "FormalityOrStr",
     "Interval",
     "IntervalOrStr",
-    "Label2",
-    "Label2OrInt",
+    "LabelSaplingDetectionApi",
+    "LabelSaplingDetectionApiOrInt",
     "Length",
-    "Length1",
-    "Length1OrStr",
+    "LengthApiV1SummarizeRequest",
+    "LengthApiV1SummarizeRequestOrStr",
     "LengthOrStr",
     "LowConfidenceReason",
     "LowConfidenceReasonOrStr",
@@ -47,18 +44,18 @@ __all__ = [
     "ReasonOrStr",
     "ReportSkipReason",
     "ReportSkipReasonOrStr",
-    "Result1",
-    "Result1OrStr",
+    "ResultSaplingGenerationApi",
+    "ResultSaplingGenerationApiOrStr",
     "TenseMapping",
     "TenseMappingOrStr",
     "ToneMapping",
     "ToneMappingOrStr",
     "Type",
-    "Type1",
-    "Type11",
-    "Type11OrStr",
-    "Type1OrStr",
+    "TypeApiV1PiiRequest",
+    "TypeApiV1PiiRequestOrStr",
     "TypeOrStr",
+    "TypeSaplingDetectionApi",
+    "TypeSaplingDetectionApiOrStr",
     "Variety",
     "VarietyOrStr",
     "Verdict",

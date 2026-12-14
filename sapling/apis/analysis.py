@@ -62,37 +62,44 @@ from ..models.api_v1_seo_response import ApiV1SeoResponse
 from ..models.api_v1_statistics_request import ApiV1StatisticsRequest, ApiV1StatisticsRequestDict
 from ..models.api_v1_statistics_response import ApiV1StatisticsResponse
 from ..models.api_v1_styleguide_response import ApiV1StyleguideResponse
-from ..models.api_v1_styleguide_rulesets_request1 import (
-    ApiV1StyleguideRulesetsRequest1,
-    ApiV1StyleguideRulesetsRequest1Dict,
+from ..models.api_v1_styleguide_rulesets_request import (
+    ApiV1StyleguideRulesetsRequest,
+    ApiV1StyleguideRulesetsRequestDict,
+)
+from ..models.api_v1_styleguide_rulesets_request_sapling_save_style_ruleset import (
+    ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset,
+    ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict,
 )
 from ..models.api_v1_styleguide_rulesets_response import ApiV1StyleguideRulesetsResponse
-from ..models.api_v1_styleguide_rulesets_response1 import ApiV1StyleguideRulesetsResponse1
-from ..models.api_v1_styleguide_rulesets_response2 import ApiV1StyleguideRulesetsResponse2
+from ..models.api_v1_styleguide_rulesets_response_sapling_list_style_rulesets import (
+    ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets,
+)
+from ..models.api_v1_styleguide_rulesets_response_sapling_save_style_ruleset import (
+    ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset,
+)
 from ..models.api_v1_thesaurus_request import ApiV1ThesaurusRequest, ApiV1ThesaurusRequestDict
 from ..models.api_v1_thesaurus_response import ApiV1ThesaurusResponse
 from ..models.api_v1_tone_request import ApiV1ToneRequest, ApiV1ToneRequestDict
 from ..models.api_v1_tone_response import ApiV1ToneResponse
-from ..models.enums.content_type import ContentTypeOrStr
-from ..models.unions.api_v1_classify_request_sapling_classify import (
-    ApiV1ClassifyRequestSaplingClassify,
-    ApiV1ClassifyRequestSaplingClassifyDict,
+from ..models.unions.api_v1_classify_request_sapling_classify_one_of import (
+    ApiV1ClassifyRequestSaplingClassifyOneOf,
+    ApiV1ClassifyRequestSaplingClassifyOneOfDict,
 )
-from ..models.unions.api_v1_extract_request_sapling_extract import (
-    ApiV1ExtractRequestSaplingExtract,
-    ApiV1ExtractRequestSaplingExtractDict,
+from ..models.unions.api_v1_extract_request_sapling_extract_one_of import (
+    ApiV1ExtractRequestSaplingExtractOneOf,
+    ApiV1ExtractRequestSaplingExtractOneOfDict,
 )
-from ..models.unions.api_v1_inclusive_request_sapling_inclusive import (
-    ApiV1InclusiveRequestSaplingInclusive,
-    ApiV1InclusiveRequestSaplingInclusiveDict,
+from ..models.unions.api_v1_inclusive_request_sapling_inclusive_one_of import (
+    ApiV1InclusiveRequestSaplingInclusiveOneOf,
+    ApiV1InclusiveRequestSaplingInclusiveOneOfDict,
 )
-from ..models.unions.api_v1_quality_request_sapling_quality import (
-    ApiV1QualityRequestSaplingQuality,
-    ApiV1QualityRequestSaplingQualityDict,
+from ..models.unions.api_v1_quality_request_sapling_quality_one_of import (
+    ApiV1QualityRequestSaplingQualityOneOf,
+    ApiV1QualityRequestSaplingQualityOneOfDict,
 )
-from ..models.unions.api_v1_styleguide_request_sapling_styleguide import (
-    ApiV1StyleguideRequestSaplingStyleguide,
-    ApiV1StyleguideRequestSaplingStyleguideDict,
+from ..models.unions.api_v1_styleguide_request_sapling_styleguide_one_of import (
+    ApiV1StyleguideRequestSaplingStyleguideOneOf,
+    ApiV1StyleguideRequestSaplingStyleguideOneOfDict,
 )
 from ..server.server import Server
 
@@ -103,7 +110,7 @@ class Analysis:
 
     def sapling_classify(
         self,
-        body: ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict,
+        body: ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1ClassifyResponse:
@@ -143,23 +150,23 @@ class Analysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_classify(body, request_options=request_options))
 
     def sapling_delete_style_ruleset(
         self,
-        content_type: ContentTypeOrStr,
         *,
         name: str | None = None,
         key: str | None = None,
+        body: ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1StyleguideRulesetsResponse:
         """Delete a saved rule set by name. The name may be sent as a query parameter or as ``name`` in a JSON body.
 
         Args:
-            content_type: Value sent with the request.
             name: Rule set name (alternatively in the body).
             key: Sapling API key, as an alternative to the "Authorization: Bearer <key>" header.
+            body: The request body.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -175,16 +182,16 @@ class Analysis:
                 retrying unchanged will not help. Rate limited. Wait retry_after seconds (also in the Retry-After
                 header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can never
                 succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | RateLimited1 | RawError``."""
+                ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_delete_style_ruleset(
-                content_type, name=name, key=key, request_options=request_options
+                name=name, key=key, body=body, request_options=request_options
             ),
         )
 
     def sapling_extract(
         self,
-        body: ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict,
+        body: ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1ExtractResponse:
@@ -225,7 +232,7 @@ class Analysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_extract(body, request_options=request_options))
 
     def sapling_extract_file(
@@ -279,8 +286,9 @@ class Analysis:
                 (trial and public) keys also answer 429 when their per-minute generation budget is spent; that variant
                 sets Retry-After and a numeric retry_after body field, so honor it before retrying. Unexpected server
                 error. Report persistent occurrences to support@sapling.ai. The model call failed transiently; nothing
-                was billed. Safe to retry. ``error`` is ``ApiV1FileExtract400Error1 | Error | PaymentRequired1 |
-                ApiV1FileExtract413Error1 | RateLimited1 | RawError``."""
+                was billed. Safe to retry. ``error`` is ``ApiV1FileExtract400ErrorSaplingExtractFile | Error |
+                PaymentRequiredModel | ApiV1FileExtract413ErrorSaplingExtractFile |
+                ApiV1FileExtract429ErrorSaplingExtractFile | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_extract_file(
                 file,
@@ -294,7 +302,7 @@ class Analysis:
 
     def sapling_inclusive(
         self,
-        body: ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict,
+        body: ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1InclusiveResponse:
@@ -334,12 +342,12 @@ class Analysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_inclusive(body, request_options=request_options))
 
     def sapling_list_style_rulesets(
         self, *, return_usage: bool | None = False, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiV1StyleguideRulesetsResponse1:
+    ) -> ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets:
         """Rule sets saved for this account (or the key's team), usable by name via the ``ruleset`` option of
         /api/v1/styleguide.
 
@@ -357,7 +365,7 @@ class Analysis:
                 tokens are not accepted by this operation; send an API key. Rate limited. Wait retry_after seconds (also
                 in the Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity
                 and can never succeed unchanged. Unexpected server error. Report persistent occurrences to
-                support@sapling.ai. ``error`` is ``Error | RateLimited1 | RawError``."""
+                support@sapling.ai. ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_list_style_rulesets(
                 return_usage=return_usage, request_options=request_options
@@ -366,7 +374,7 @@ class Analysis:
 
     def sapling_quality(
         self,
-        body: ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict,
+        body: ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1QualityResponse:
@@ -405,7 +413,7 @@ class Analysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_quality(body, request_options=request_options))
 
     def sapling_readability_statistics(
@@ -440,15 +448,18 @@ class Analysis:
                 fails authentication instead (401), because the key cannot be read from the oversized body. Unexpected
                 server error. Report persistent occurrences to support@sapling.ai. Temporarily unable to serve the
                 request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_readability_statistics(body, request_options=request_options))
 
     def sapling_save_style_ruleset(
         self,
-        body: ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict,
+        body: (
+            ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset
+            | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict
+        ),
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1StyleguideRulesetsResponse2:
+    ) -> ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset:
         """Upsert a named rule set (names match case-insensitively). An account can hold up to 100 rule sets.
 
         Args:
@@ -468,8 +479,8 @@ class Analysis:
                 over the limit fails authentication instead (401), because the key cannot be read from the oversized
                 body. Rate limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after
                 is absent, the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server
-                error. Report persistent occurrences to support@sapling.ai. ``error`` is ``Error | PayloadTooLarge1 |
-                RateLimited1 | RawError``."""
+                error. Report persistent occurrences to support@sapling.ai. ``error`` is ``Error | PayloadTooLargeModel
+                | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_save_style_ruleset(body, request_options=request_options))
 
     def sapling_sentiment(
@@ -507,8 +518,8 @@ class Analysis:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_sentiment(body, request_options=request_options))
 
     def sapling_seo(
@@ -549,7 +560,7 @@ class Analysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_seo(body, request_options=request_options))
 
     def sapling_similar_terms(
@@ -583,12 +594,12 @@ class Analysis:
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
                 occurrences to support@sapling.ai. The embeddings service failed transiently; safe to retry after a
-                short delay. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                short delay. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_similar_terms(body, request_options=request_options))
 
     def sapling_styleguide(
         self,
-        body: ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict,
+        body: ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV1StyleguideResponse:
@@ -629,8 +640,8 @@ class Analysis:
                 unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai. The upstream
                 model call failed or returned an unusable result. The response is neither cached nor billed; safe to
                 retry after a short delay. Temporarily unable to serve the request (e.g. model servers saturated). Honor
-                Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 |
-                RawError``."""
+                Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_styleguide(body, request_options=request_options))
 
     def sapling_tone(
@@ -665,8 +676,8 @@ class Analysis:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_tone(body, request_options=request_options))
 
     @property
@@ -680,7 +691,7 @@ class AsyncAnalysis:
 
     async def sapling_classify(
         self,
-        body: ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict,
+        body: ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1ClassifyResponse:
@@ -720,23 +731,23 @@ class AsyncAnalysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_classify(body, request_options=request_options))
 
     async def sapling_delete_style_ruleset(
         self,
-        content_type: ContentTypeOrStr,
         *,
         name: str | None = None,
         key: str | None = None,
+        body: ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1StyleguideRulesetsResponse:
         """Delete a saved rule set by name. The name may be sent as a query parameter or as ``name`` in a JSON body.
 
         Args:
-            content_type: Value sent with the request.
             name: Rule set name (alternatively in the body).
             key: Sapling API key, as an alternative to the "Authorization: Bearer <key>" header.
+            body: The request body.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -752,16 +763,16 @@ class AsyncAnalysis:
                 retrying unchanged will not help. Rate limited. Wait retry_after seconds (also in the Retry-After
                 header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can never
                 succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | RateLimited1 | RawError``."""
+                ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_delete_style_ruleset(
-                content_type, name=name, key=key, request_options=request_options
+                name=name, key=key, body=body, request_options=request_options
             ),
         )
 
     async def sapling_extract(
         self,
-        body: ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict,
+        body: ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1ExtractResponse:
@@ -802,7 +813,7 @@ class AsyncAnalysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_extract(body, request_options=request_options))
 
     async def sapling_extract_file(
@@ -856,8 +867,9 @@ class AsyncAnalysis:
                 (trial and public) keys also answer 429 when their per-minute generation budget is spent; that variant
                 sets Retry-After and a numeric retry_after body field, so honor it before retrying. Unexpected server
                 error. Report persistent occurrences to support@sapling.ai. The model call failed transiently; nothing
-                was billed. Safe to retry. ``error`` is ``ApiV1FileExtract400Error1 | Error | PaymentRequired1 |
-                ApiV1FileExtract413Error1 | RateLimited1 | RawError``."""
+                was billed. Safe to retry. ``error`` is ``ApiV1FileExtract400ErrorSaplingExtractFile | Error |
+                PaymentRequiredModel | ApiV1FileExtract413ErrorSaplingExtractFile |
+                ApiV1FileExtract429ErrorSaplingExtractFile | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_extract_file(
                 file,
@@ -871,7 +883,7 @@ class AsyncAnalysis:
 
     async def sapling_inclusive(
         self,
-        body: ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict,
+        body: ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1InclusiveResponse:
@@ -911,12 +923,12 @@ class AsyncAnalysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_inclusive(body, request_options=request_options))
 
     async def sapling_list_style_rulesets(
         self, *, return_usage: bool | None = False, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiV1StyleguideRulesetsResponse1:
+    ) -> ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets:
         """Rule sets saved for this account (or the key's team), usable by name via the ``ruleset`` option of
         /api/v1/styleguide.
 
@@ -934,7 +946,7 @@ class AsyncAnalysis:
                 tokens are not accepted by this operation; send an API key. Rate limited. Wait retry_after seconds (also
                 in the Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity
                 and can never succeed unchanged. Unexpected server error. Report persistent occurrences to
-                support@sapling.ai. ``error`` is ``Error | RateLimited1 | RawError``."""
+                support@sapling.ai. ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_list_style_rulesets(
                 return_usage=return_usage, request_options=request_options
@@ -943,7 +955,7 @@ class AsyncAnalysis:
 
     async def sapling_quality(
         self,
-        body: ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict,
+        body: ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1QualityResponse:
@@ -982,7 +994,7 @@ class AsyncAnalysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_quality(body, request_options=request_options))
 
     async def sapling_readability_statistics(
@@ -1017,17 +1029,20 @@ class AsyncAnalysis:
                 fails authentication instead (401), because the key cannot be read from the oversized body. Unexpected
                 server error. Report persistent occurrences to support@sapling.ai. Temporarily unable to serve the
                 request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_readability_statistics(body, request_options=request_options)
         )
 
     async def sapling_save_style_ruleset(
         self,
-        body: ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict,
+        body: (
+            ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset
+            | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict
+        ),
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1StyleguideRulesetsResponse2:
+    ) -> ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset:
         """Upsert a named rule set (names match case-insensitively). An account can hold up to 100 rule sets.
 
         Args:
@@ -1047,8 +1062,8 @@ class AsyncAnalysis:
                 over the limit fails authentication instead (401), because the key cannot be read from the oversized
                 body. Rate limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after
                 is absent, the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server
-                error. Report persistent occurrences to support@sapling.ai. ``error`` is ``Error | PayloadTooLarge1 |
-                RateLimited1 | RawError``."""
+                error. Report persistent occurrences to support@sapling.ai. ``error`` is ``Error | PayloadTooLargeModel
+                | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_save_style_ruleset(body, request_options=request_options))
 
     async def sapling_sentiment(
@@ -1086,8 +1101,8 @@ class AsyncAnalysis:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_sentiment(body, request_options=request_options))
 
     async def sapling_seo(
@@ -1128,7 +1143,7 @@ class AsyncAnalysis:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_seo(body, request_options=request_options))
 
     async def sapling_similar_terms(
@@ -1162,12 +1177,12 @@ class AsyncAnalysis:
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
                 occurrences to support@sapling.ai. The embeddings service failed transiently; safe to retry after a
-                short delay. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                short delay. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_similar_terms(body, request_options=request_options))
 
     async def sapling_styleguide(
         self,
-        body: ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict,
+        body: ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV1StyleguideResponse:
@@ -1208,8 +1223,8 @@ class AsyncAnalysis:
                 unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai. The upstream
                 model call failed or returned an unusable result. The response is neither cached nor billed; safe to
                 retry after a short delay. Temporarily unable to serve the request (e.g. model servers saturated). Honor
-                Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 |
-                RawError``."""
+                Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_styleguide(body, request_options=request_options))
 
     async def sapling_tone(
@@ -1244,8 +1259,8 @@ class AsyncAnalysis:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_tone(body, request_options=request_options))
 
     @property
@@ -1256,7 +1271,7 @@ class AsyncAnalysis:
 class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def sapling_classify(
         self,
-        body: ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict,
+        body: ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1ClassifyResponse, SaplingClassifyErrorBody]:
@@ -1279,7 +1294,9 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/api/v1/classify"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict](body),
+            body=json_body[ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict](
+                body
+            ),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=json_decoder[ApiV1ClassifyResponse],
             error_mapper=sapling_classify_error_mapper,
@@ -1288,18 +1305,18 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def sapling_delete_style_ruleset(
         self,
-        content_type: ContentTypeOrStr,
         *,
         name: str | None = None,
         key: str | None = None,
+        body: ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1StyleguideRulesetsResponse, SaplingDeleteStyleRulesetErrorBody]:
         """Delete a saved rule set by name. The name may be sent as a query parameter or as ``name`` in a JSON body.
 
         Args:
-            content_type: Value sent with the request.
             name: Rule set name (alternatively in the body).
             key: Sapling API key, as an alternative to the "Authorization: Bearer <key>" header.
+            body: The request body.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1309,7 +1326,8 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="DELETE",
             url_template=self._server.default("/api/v1/styleguide/rulesets"),
             query_params=[param[str | None]("name", name), param[str | None]("key", key)],
-            headers=[param[ContentTypeOrStr]("Content-Type", content_type), param[UUID]("Idempotency-Key", uuid4())],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None](body),
             auth_scheme=OptionalScheme(self._auth.bearer_auth),
             decoder=json_decoder[ApiV1StyleguideRulesetsResponse],
             error_mapper=sapling_delete_style_ruleset_error_mapper,
@@ -1318,7 +1336,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def sapling_extract(
         self,
-        body: ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict,
+        body: ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1ExtractResponse, SaplingExtractErrorBody]:
@@ -1342,7 +1360,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/api/v1/extract"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict](body),
+            body=json_body[ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=json_decoder[ApiV1ExtractResponse],
             error_mapper=sapling_extract_error_mapper,
@@ -1387,7 +1405,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/file-extract"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1402,7 +1420,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def sapling_inclusive(
         self,
-        body: ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict,
+        body: ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1InclusiveResponse, SaplingInclusiveErrorBody]:
@@ -1425,7 +1443,9 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/api/v1/inclusive"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict](body),
+            body=json_body[ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict](
+                body
+            ),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=json_decoder[ApiV1InclusiveResponse],
             error_mapper=sapling_inclusive_error_mapper,
@@ -1434,7 +1454,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def sapling_list_style_rulesets(
         self, *, return_usage: bool | None = False, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[ApiV1StyleguideRulesetsResponse1, SaplingListStyleRulesetsErrorBody]:
+    ) -> ApiResult[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets, SaplingListStyleRulesetsErrorBody]:
         """Rule sets saved for this account (or the key's team), usable by name via the ``ruleset`` option of
         /api/v1/styleguide.
 
@@ -1450,14 +1470,14 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/api/v1/styleguide/rulesets"),
             query_params=[param[bool | None]("return_usage", return_usage)],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.api_key_query),
-            decoder=json_decoder[ApiV1StyleguideRulesetsResponse1],
+            decoder=json_decoder[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets],
             error_mapper=sapling_list_style_rulesets_error_mapper,
             request_options=request_options,
         )
 
     def sapling_quality(
         self,
-        body: ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict,
+        body: ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1QualityResponse, SaplingQualityErrorBody]:
@@ -1479,7 +1499,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/api/v1/quality"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict](body),
+            body=json_body[ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=json_decoder[ApiV1QualityResponse],
             error_mapper=sapling_quality_error_mapper,
@@ -1515,10 +1535,13 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def sapling_save_style_ruleset(
         self,
-        body: ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict,
+        body: (
+            ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset
+            | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict
+        ),
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1StyleguideRulesetsResponse2, SaplingSaveStyleRulesetErrorBody]:
+    ) -> ApiResult[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset, SaplingSaveStyleRulesetErrorBody]:
         """Upsert a named rule set (names match case-insensitively). An account can hold up to 100 rule sets.
 
         Args:
@@ -1532,9 +1555,14 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/api/v1/styleguide/rulesets"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict](body),
+            body=json_body[
+                (
+                    ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset
+                    | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict
+                )
+            ](body),
             auth_scheme=OptionalScheme(self._auth.bearer_auth),
-            decoder=json_decoder[ApiV1StyleguideRulesetsResponse2],
+            decoder=json_decoder[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset],
             error_mapper=sapling_save_style_ruleset_error_mapper,
             request_options=request_options,
         )
@@ -1624,7 +1652,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def sapling_styleguide(
         self,
-        body: ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict,
+        body: ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1StyleguideResponse, SaplingStyleguideErrorBody]:
@@ -1646,7 +1674,9 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/api/v1/styleguide"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict](body),
+            body=json_body[
+                ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict
+            ](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=json_decoder[ApiV1StyleguideResponse],
             error_mapper=sapling_styleguide_error_mapper,
@@ -1681,7 +1711,7 @@ class AnalysisWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def sapling_classify(
         self,
-        body: ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict,
+        body: ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1ClassifyResponse, SaplingClassifyErrorBody]:
@@ -1704,7 +1734,9 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/api/v1/classify"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict](body),
+            body=json_body[ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict](
+                body
+            ),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=async_json_decoder[ApiV1ClassifyResponse],
             error_mapper=sapling_classify_error_mapper,
@@ -1713,18 +1745,18 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def sapling_delete_style_ruleset(
         self,
-        content_type: ContentTypeOrStr,
         *,
         name: str | None = None,
         key: str | None = None,
+        body: ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1StyleguideRulesetsResponse, SaplingDeleteStyleRulesetErrorBody]:
         """Delete a saved rule set by name. The name may be sent as a query parameter or as ``name`` in a JSON body.
 
         Args:
-            content_type: Value sent with the request.
             name: Rule set name (alternatively in the body).
             key: Sapling API key, as an alternative to the "Authorization: Bearer <key>" header.
+            body: The request body.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1734,7 +1766,8 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="DELETE",
             url_template=self._server.default("/api/v1/styleguide/rulesets"),
             query_params=[param[str | None]("name", name), param[str | None]("key", key)],
-            headers=[param[ContentTypeOrStr]("Content-Type", content_type), param[UUID]("Idempotency-Key", uuid4())],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None](body),
             auth_scheme=AsyncOptionalScheme(self._auth.bearer_auth),
             decoder=async_json_decoder[ApiV1StyleguideRulesetsResponse],
             error_mapper=sapling_delete_style_ruleset_error_mapper,
@@ -1743,7 +1776,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def sapling_extract(
         self,
-        body: ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict,
+        body: ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1ExtractResponse, SaplingExtractErrorBody]:
@@ -1767,7 +1800,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/api/v1/extract"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict](body),
+            body=json_body[ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=async_json_decoder[ApiV1ExtractResponse],
             error_mapper=sapling_extract_error_mapper,
@@ -1812,7 +1845,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/file-extract"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1827,7 +1860,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def sapling_inclusive(
         self,
-        body: ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict,
+        body: ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1InclusiveResponse, SaplingInclusiveErrorBody]:
@@ -1850,7 +1883,9 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/api/v1/inclusive"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict](body),
+            body=json_body[ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict](
+                body
+            ),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=async_json_decoder[ApiV1InclusiveResponse],
             error_mapper=sapling_inclusive_error_mapper,
@@ -1859,7 +1894,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def sapling_list_style_rulesets(
         self, *, return_usage: bool | None = False, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[ApiV1StyleguideRulesetsResponse1, SaplingListStyleRulesetsErrorBody]:
+    ) -> ApiResult[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets, SaplingListStyleRulesetsErrorBody]:
         """Rule sets saved for this account (or the key's team), usable by name via the ``ruleset`` option of
         /api/v1/styleguide.
 
@@ -1875,14 +1910,14 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/api/v1/styleguide/rulesets"),
             query_params=[param[bool | None]("return_usage", return_usage)],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.api_key_query),
-            decoder=async_json_decoder[ApiV1StyleguideRulesetsResponse1],
+            decoder=async_json_decoder[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets],
             error_mapper=sapling_list_style_rulesets_error_mapper,
             request_options=request_options,
         )
 
     async def sapling_quality(
         self,
-        body: ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict,
+        body: ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1QualityResponse, SaplingQualityErrorBody]:
@@ -1904,7 +1939,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/api/v1/quality"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict](body),
+            body=json_body[ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=async_json_decoder[ApiV1QualityResponse],
             error_mapper=sapling_quality_error_mapper,
@@ -1940,10 +1975,13 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def sapling_save_style_ruleset(
         self,
-        body: ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict,
+        body: (
+            ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset
+            | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict
+        ),
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1StyleguideRulesetsResponse2, SaplingSaveStyleRulesetErrorBody]:
+    ) -> ApiResult[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset, SaplingSaveStyleRulesetErrorBody]:
         """Upsert a named rule set (names match case-insensitively). An account can hold up to 100 rule sets.
 
         Args:
@@ -1957,9 +1995,14 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/api/v1/styleguide/rulesets"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict](body),
+            body=json_body[
+                (
+                    ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset
+                    | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict
+                )
+            ](body),
             auth_scheme=AsyncOptionalScheme(self._auth.bearer_auth),
-            decoder=async_json_decoder[ApiV1StyleguideRulesetsResponse2],
+            decoder=async_json_decoder[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset],
             error_mapper=sapling_save_style_ruleset_error_mapper,
             request_options=request_options,
         )
@@ -2049,7 +2092,7 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def sapling_styleguide(
         self,
-        body: ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict,
+        body: ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV1StyleguideResponse, SaplingStyleguideErrorBody]:
@@ -2071,7 +2114,9 @@ class AsyncAnalysisWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/api/v1/styleguide"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict](body),
+            body=json_body[
+                ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict
+            ](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
             decoder=async_json_decoder[ApiV1StyleguideResponse],
             error_mapper=sapling_styleguide_error_mapper,

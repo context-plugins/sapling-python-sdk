@@ -36,28 +36,31 @@ from ..errors.sapling_simplify_error import SaplingSimplifyErrorBody, sapling_si
 from ..errors.sapling_summarize_error import SaplingSummarizeErrorBody, sapling_summarize_error_mapper
 from ..errors.sapling_summarize_file_error import SaplingSummarizeFileErrorBody, sapling_summarize_file_error_mapper
 from ..errors.sapling_translate_error import SaplingTranslateErrorBody, sapling_translate_error_mapper
-from ..models.api_v1_classify_response import ApiV1ClassifyResponse
 from ..models.api_v1_complete_accept_request import ApiV1CompleteAcceptRequest, ApiV1CompleteAcceptRequestDict
 from ..models.api_v1_complete_accept_response import ApiV1CompleteAcceptResponse
 from ..models.api_v1_complete_request import ApiV1CompleteRequest, ApiV1CompleteRequestDict
+from ..models.api_v1_complete_response import ApiV1CompleteResponse
 from ..models.api_v1_file_summarize_response import ApiV1FileSummarizeResponse
 from ..models.api_v1_paraphrase_request import ApiV1ParaphraseRequest, ApiV1ParaphraseRequestDict
 from ..models.api_v1_paraphrase_response import ApiV1ParaphraseResponse
 from ..models.api_v1_rephrase_request import ApiV1RephraseRequest, ApiV1RephraseRequestDict
+from ..models.api_v1_rephrase_response import ApiV1RephraseResponse
 from ..models.api_v1_sentence_split_request import ApiV1SentenceSplitRequest, ApiV1SentenceSplitRequestDict
 from ..models.api_v1_sentence_split_response import ApiV1SentenceSplitResponse
-from ..models.api_v1_sentiment_response import ApiV1SentimentResponse
-from ..models.unions.api_v1_simplify_request_sapling_simplify import (
-    ApiV1SimplifyRequestSaplingSimplify,
-    ApiV1SimplifyRequestSaplingSimplifyDict,
+from ..models.api_v1_simplify_response import ApiV1SimplifyResponse
+from ..models.api_v1_summarize_response import ApiV1SummarizeResponse
+from ..models.api_v1_translate_response import ApiV1TranslateResponse
+from ..models.unions.api_v1_simplify_request_sapling_simplify_one_of import (
+    ApiV1SimplifyRequestSaplingSimplifyOneOf,
+    ApiV1SimplifyRequestSaplingSimplifyOneOfDict,
 )
-from ..models.unions.api_v1_summarize_request_sapling_summarize import (
-    ApiV1SummarizeRequestSaplingSummarize,
-    ApiV1SummarizeRequestSaplingSummarizeDict,
+from ..models.unions.api_v1_summarize_request_sapling_summarize_one_of import (
+    ApiV1SummarizeRequestSaplingSummarizeOneOf,
+    ApiV1SummarizeRequestSaplingSummarizeOneOfDict,
 )
-from ..models.unions.api_v1_translate_request_sapling_translate import (
-    ApiV1TranslateRequestSaplingTranslate,
-    ApiV1TranslateRequestSaplingTranslateDict,
+from ..models.unions.api_v1_translate_request_sapling_translate_one_of import (
+    ApiV1TranslateRequestSaplingTranslateOneOf,
+    ApiV1TranslateRequestSaplingTranslateOneOfDict,
 )
 from ..server.server import Server
 
@@ -100,8 +103,8 @@ class Generation:
                 ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only request over
                 the limit fails authentication instead (401), because the key cannot be read from the oversized body.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1CompleteAcceptResponseSaplingAcceptCompletion | Error | PaymentRequired1 | PayloadTooLarge1 |
-                RawError``."""
+                ``ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf | Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_accept_completion(completion_hash, body, request_options=request_options)
         )
@@ -111,7 +114,7 @@ class Generation:
         body: ApiV1CompleteRequest | ApiV1CompleteRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1SentimentResponse:
+    ) -> ApiV1CompleteResponse:
         """Predict how a partially written sentence continues. Send the trailing text the user has typed as query (200
         characters maximum) and the tool returns the predicted continuation. Requires an API key with autocomplete
         enabled; other keys get an explicit error back.
@@ -142,8 +145,8 @@ class Generation:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_autocomplete(body, request_options=request_options))
 
     def sapling_paraphrase(
@@ -183,7 +186,8 @@ class Generation:
                 key) request over the free-usage character cap also answers 429, with no Retry-After header and no
                 retry_after field — that request can never succeed unchanged; send an API key or shorten the text
                 instead of retrying. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                ApiV1Paraphrase429ErrorSaplingParaphrase | RawError``."""
         return unwrap(self._with_raw_response.sapling_paraphrase(body, request_options=request_options))
 
     def sapling_rephrase(
@@ -191,7 +195,7 @@ class Generation:
         body: ApiV1RephraseRequest | ApiV1RephraseRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1SentimentResponse:
+    ) -> ApiV1RephraseResponse:
         """Generate alternative phrasings of a text. mapping selects the transformation (default "paraphrase");
         num_results controls how many alternatives are returned (default 5).
 
@@ -223,7 +227,8 @@ class Generation:
                 no retry_after field — that request can never succeed unchanged; send an API key or shorten the text
                 instead of retrying. Unexpected server error. Report persistent occurrences to support@sapling.ai.
                 Temporarily unable to serve the request (e.g. model servers saturated). Honor Retry-After and retry.
-                ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                ApiV1Rephrase429ErrorSaplingRephrase | RawError``."""
         return unwrap(self._with_raw_response.sapling_rephrase(body, request_options=request_options))
 
     def sapling_sentence_split(
@@ -262,16 +267,16 @@ class Generation:
                 next month. On this operation an anonymous (no API key) request over the free-usage character cap also
                 answers 429, with no Retry-After header and no retry_after field — that request can never succeed
                 unchanged; send an API key or shorten the text instead of retrying. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1
-                | RateLimited1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | ApiV1SentenceSplit429ErrorSaplingSentenceSplit | RawError``."""
         return unwrap(self._with_raw_response.sapling_sentence_split(body, request_options=request_options))
 
     def sapling_simplify(
         self,
-        body: ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict,
+        body: ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1SimplifyResponse:
         """Rewrite a text in plain language at a target reading level, keeping all of its content, structure and
         language (nothing is summarized or dropped). Returns simplified (the rewrite) plus a before/after readability
         block (Flesch-Kincaid grade and reading ease) when the language supports it, so the improvement is verifiable.
@@ -306,15 +311,15 @@ class Generation:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_simplify(body, request_options=request_options))
 
     def sapling_summarize(
         self,
-        body: ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict,
+        body: ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1SummarizeResponse:
         """Summarize a longer text, webpage or email thread (HTML input is accepted and flattened). Returns a prose
         ``summary`` plus a ``key_points`` list, sized by the optional ``length`` option.
 
@@ -348,8 +353,8 @@ class Generation:
                 instead of retrying. Unexpected server error. Report persistent occurrences to support@sapling.ai. The
                 upstream model call failed or returned an unusable result. The response is neither cached nor billed;
                 safe to retry after a short delay. Temporarily unable to serve the request (e.g. model servers
-                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
-                RateLimited1 | RawError``."""
+                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | ApiV1Summarize429ErrorSaplingSummarize | RawError``."""
         return unwrap(self._with_raw_response.sapling_summarize(body, request_options=request_options))
 
     def sapling_summarize_file(
@@ -404,8 +409,9 @@ class Generation:
                 sets Retry-After and a numeric retry_after body field, so honor it before retrying. The monthly API
                 quota answers 429 too, with Retry-After set to the start of next month. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. The model call failed transiently; nothing was billed.
-                Safe to retry. ``error`` is ``ApiV1FileExtract400Error1 | Error | PaymentRequired1 |
-                ApiV1FileExtract413Error1 | RateLimited1 | RawError``."""
+                Safe to retry. ``error`` is ``ApiV1FileSummarize400ErrorSaplingSummarizeFile | Error |
+                PaymentRequiredModel | ApiV1FileSummarize413ErrorSaplingSummarizeFile |
+                ApiV1FileSummarize429ErrorSaplingSummarizeFile | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_summarize_file(
                 file,
@@ -419,10 +425,10 @@ class Generation:
 
     def sapling_translate(
         self,
-        body: ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict,
+        body: ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1TranslateResponse:
         """Translate a text into a target language with an LLM. Returns translation, the detected source language
         (source_lang code + source_lang_name; the detection is reported, never guessed from the hint) and the normalized
         target (target_lang, target_lang_name). Line breaks, markup and placeholders are preserved in place. target_lang
@@ -458,7 +464,7 @@ class Generation:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_translate(body, request_options=request_options))
 
     @property
@@ -504,8 +510,8 @@ class AsyncGeneration:
                 ``msg``. Applies to requests authenticated via the Authorization header; a body-key-only request over
                 the limit fails authentication instead (401), because the key cannot be read from the oversized body.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1CompleteAcceptResponseSaplingAcceptCompletion | Error | PaymentRequired1 | PayloadTooLarge1 |
-                RawError``."""
+                ``ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf | Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_accept_completion(
                 completion_hash, body, request_options=request_options
@@ -517,7 +523,7 @@ class AsyncGeneration:
         body: ApiV1CompleteRequest | ApiV1CompleteRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1SentimentResponse:
+    ) -> ApiV1CompleteResponse:
         """Predict how a partially written sentence continues. Send the trailing text the user has typed as query (200
         characters maximum) and the tool returns the predicted continuation. Requires an API key with autocomplete
         enabled; other keys get an explicit error back.
@@ -548,8 +554,8 @@ class AsyncGeneration:
                 limited. Wait retry_after seconds (also in the Retry-After header) and retry. If retry_after is absent,
                 the request exceeds the bucket capacity and can never succeed unchanged. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. Temporarily unable to serve the request (e.g. model
-                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 |
-                PayloadTooLarge1 | RateLimited1 | RawError``."""
+                servers saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_autocomplete(body, request_options=request_options))
 
     async def sapling_paraphrase(
@@ -589,7 +595,8 @@ class AsyncGeneration:
                 key) request over the free-usage character cap also answers 429, with no Retry-After header and no
                 retry_after field — that request can never succeed unchanged; send an API key or shorten the text
                 instead of retrying. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                ApiV1Paraphrase429ErrorSaplingParaphrase | RawError``."""
         return unwrap(await self._with_raw_response.sapling_paraphrase(body, request_options=request_options))
 
     async def sapling_rephrase(
@@ -597,7 +604,7 @@ class AsyncGeneration:
         body: ApiV1RephraseRequest | ApiV1RephraseRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1SentimentResponse:
+    ) -> ApiV1RephraseResponse:
         """Generate alternative phrasings of a text. mapping selects the transformation (default "paraphrase");
         num_results controls how many alternatives are returned (default 5).
 
@@ -629,7 +636,8 @@ class AsyncGeneration:
                 no retry_after field — that request can never succeed unchanged; send an API key or shorten the text
                 instead of retrying. Unexpected server error. Report persistent occurrences to support@sapling.ai.
                 Temporarily unable to serve the request (e.g. model servers saturated). Honor Retry-After and retry.
-                ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                ApiV1Rephrase429ErrorSaplingRephrase | RawError``."""
         return unwrap(await self._with_raw_response.sapling_rephrase(body, request_options=request_options))
 
     async def sapling_sentence_split(
@@ -668,16 +676,16 @@ class AsyncGeneration:
                 next month. On this operation an anonymous (no API key) request over the free-usage character cap also
                 answers 429, with no Retry-After header and no retry_after field — that request can never succeed
                 unchanged; send an API key or shorten the text instead of retrying. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1
-                | RateLimited1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | ApiV1SentenceSplit429ErrorSaplingSentenceSplit | RawError``."""
         return unwrap(await self._with_raw_response.sapling_sentence_split(body, request_options=request_options))
 
     async def sapling_simplify(
         self,
-        body: ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict,
+        body: ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1SimplifyResponse:
         """Rewrite a text in plain language at a target reading level, keeping all of its content, structure and
         language (nothing is summarized or dropped). Returns simplified (the rewrite) plus a before/after readability
         block (Flesch-Kincaid grade and reading ease) when the language supports it, so the improvement is verifiable.
@@ -712,15 +720,15 @@ class AsyncGeneration:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_simplify(body, request_options=request_options))
 
     async def sapling_summarize(
         self,
-        body: ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict,
+        body: ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1SummarizeResponse:
         """Summarize a longer text, webpage or email thread (HTML input is accepted and flattened). Returns a prose
         ``summary`` plus a ``key_points`` list, sized by the optional ``length`` option.
 
@@ -754,8 +762,8 @@ class AsyncGeneration:
                 instead of retrying. Unexpected server error. Report persistent occurrences to support@sapling.ai. The
                 upstream model call failed or returned an unusable result. The response is neither cached nor billed;
                 safe to retry after a short delay. Temporarily unable to serve the request (e.g. model servers
-                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
-                RateLimited1 | RawError``."""
+                saturated). Honor Retry-After and retry. ``error`` is ``Error | PaymentRequiredModel |
+                PayloadTooLargeModel | ApiV1Summarize429ErrorSaplingSummarize | RawError``."""
         return unwrap(await self._with_raw_response.sapling_summarize(body, request_options=request_options))
 
     async def sapling_summarize_file(
@@ -810,8 +818,9 @@ class AsyncGeneration:
                 sets Retry-After and a numeric retry_after body field, so honor it before retrying. The monthly API
                 quota answers 429 too, with Retry-After set to the start of next month. Unexpected server error. Report
                 persistent occurrences to support@sapling.ai. The model call failed transiently; nothing was billed.
-                Safe to retry. ``error`` is ``ApiV1FileExtract400Error1 | Error | PaymentRequired1 |
-                ApiV1FileExtract413Error1 | RateLimited1 | RawError``."""
+                Safe to retry. ``error`` is ``ApiV1FileSummarize400ErrorSaplingSummarizeFile | Error |
+                PaymentRequiredModel | ApiV1FileSummarize413ErrorSaplingSummarizeFile |
+                ApiV1FileSummarize429ErrorSaplingSummarizeFile | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_summarize_file(
                 file,
@@ -825,10 +834,10 @@ class AsyncGeneration:
 
     async def sapling_translate(
         self,
-        body: ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict,
+        body: ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1ClassifyResponse:
+    ) -> ApiV1TranslateResponse:
         """Translate a text into a target language with an LLM. Returns translation, the detected source language
         (source_lang code + source_lang_name; the detection is reported, never guessed from the hint) and the normalized
         target (target_lang, target_lang_name). Line breaks, markup and placeholders are preserved in place. target_lang
@@ -864,7 +873,7 @@ class AsyncGeneration:
                 persistent occurrences to support@sapling.ai. The upstream model call failed or returned an unusable
                 result. The response is neither cached nor billed; safe to retry after a short delay. Temporarily unable
                 to serve the request (e.g. model servers saturated). Honor Retry-After and retry. ``error`` is ``Error |
-                PaymentRequired1 | PayloadTooLarge1 | RateLimited1 | RawError``."""
+                PaymentRequiredModel | PayloadTooLargeModel | RateLimitedModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_translate(body, request_options=request_options))
 
     @property
@@ -908,7 +917,7 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         body: ApiV1CompleteRequest | ApiV1CompleteRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1SentimentResponse, SaplingAutocompleteErrorBody]:
+    ) -> ApiResult[ApiV1CompleteResponse, SaplingAutocompleteErrorBody]:
         """Predict how a partially written sentence continues. Send the trailing text the user has typed as query (200
         characters maximum) and the tool returns the predicted continuation. Requires an API key with autocomplete
         enabled; other keys get an explicit error back.
@@ -926,7 +935,7 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1CompleteRequest | ApiV1CompleteRequestDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1SentimentResponse],
+            decoder=json_decoder[ApiV1CompleteResponse],
             error_mapper=sapling_autocomplete_error_mapper,
             request_options=request_options,
         )
@@ -963,7 +972,7 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         body: ApiV1RephraseRequest | ApiV1RephraseRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1SentimentResponse, SaplingRephraseErrorBody]:
+    ) -> ApiResult[ApiV1RephraseResponse, SaplingRephraseErrorBody]:
         """Generate alternative phrasings of a text. mapping selects the transformation (default "paraphrase");
         num_results controls how many alternatives are returned (default 5).
 
@@ -980,7 +989,7 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1RephraseRequest | ApiV1RephraseRequestDict](body),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1SentimentResponse],
+            decoder=json_decoder[ApiV1RephraseResponse],
             error_mapper=sapling_rephrase_error_mapper,
             request_options=request_options,
         )
@@ -1013,10 +1022,10 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
     def sapling_simplify(
         self,
-        body: ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict,
+        body: ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingSimplifyErrorBody]:
+    ) -> ApiResult[ApiV1SimplifyResponse, SaplingSimplifyErrorBody]:
         """Rewrite a text in plain language at a target reading level, keeping all of its content, structure and
         language (nothing is summarized or dropped). Returns simplified (the rewrite) plus a before/after readability
         block (Flesch-Kincaid grade and reading ease) when the language supports it, so the improvement is verifiable.
@@ -1034,19 +1043,21 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="POST",
             url_template=self._server.default("/api/v1/simplify"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict](body),
+            body=json_body[ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict](
+                body
+            ),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1ClassifyResponse],
+            decoder=json_decoder[ApiV1SimplifyResponse],
             error_mapper=sapling_simplify_error_mapper,
             request_options=request_options,
         )
 
     def sapling_summarize(
         self,
-        body: ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict,
+        body: ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingSummarizeErrorBody]:
+    ) -> ApiResult[ApiV1SummarizeResponse, SaplingSummarizeErrorBody]:
         """Summarize a longer text, webpage or email thread (HTML input is accepted and flattened). Returns a prose
         ``summary`` plus a ``key_points`` list, sized by the optional ``length`` option.
 
@@ -1061,9 +1072,11 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="POST",
             url_template=self._server.default("/api/v1/summarize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict](body),
+            body=json_body[ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict](
+                body
+            ),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1ClassifyResponse],
+            decoder=json_decoder[ApiV1SummarizeResponse],
             error_mapper=sapling_summarize_error_mapper,
             request_options=request_options,
         )
@@ -1106,7 +1119,7 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/file-summarize"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1121,10 +1134,10 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
     def sapling_translate(
         self,
-        body: ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict,
+        body: ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingTranslateErrorBody]:
+    ) -> ApiResult[ApiV1TranslateResponse, SaplingTranslateErrorBody]:
         """Translate a text into a target language with an LLM. Returns translation, the detected source language
         (source_lang code + source_lang_name; the detection is reported, never guessed from the hint) and the normalized
         target (target_lang, target_lang_name). Line breaks, markup and placeholders are preserved in place. target_lang
@@ -1143,9 +1156,11 @@ class GenerationWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="POST",
             url_template=self._server.default("/api/v1/translate"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict](body),
+            body=json_body[ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict](
+                body
+            ),
             auth_scheme=OptionalScheme(AnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=json_decoder[ApiV1ClassifyResponse],
+            decoder=json_decoder[ApiV1TranslateResponse],
             error_mapper=sapling_translate_error_mapper,
             request_options=request_options,
         )
@@ -1187,7 +1202,7 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         body: ApiV1CompleteRequest | ApiV1CompleteRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1SentimentResponse, SaplingAutocompleteErrorBody]:
+    ) -> ApiResult[ApiV1CompleteResponse, SaplingAutocompleteErrorBody]:
         """Predict how a partially written sentence continues. Send the trailing text the user has typed as query (200
         characters maximum) and the tool returns the predicted continuation. Requires an API key with autocomplete
         enabled; other keys get an explicit error back.
@@ -1205,7 +1220,7 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1CompleteRequest | ApiV1CompleteRequestDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1SentimentResponse],
+            decoder=async_json_decoder[ApiV1CompleteResponse],
             error_mapper=sapling_autocomplete_error_mapper,
             request_options=request_options,
         )
@@ -1242,7 +1257,7 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         body: ApiV1RephraseRequest | ApiV1RephraseRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1SentimentResponse, SaplingRephraseErrorBody]:
+    ) -> ApiResult[ApiV1RephraseResponse, SaplingRephraseErrorBody]:
         """Generate alternative phrasings of a text. mapping selects the transformation (default "paraphrase");
         num_results controls how many alternatives are returned (default 5).
 
@@ -1259,7 +1274,7 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApiV1RephraseRequest | ApiV1RephraseRequestDict](body),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1SentimentResponse],
+            decoder=async_json_decoder[ApiV1RephraseResponse],
             error_mapper=sapling_rephrase_error_mapper,
             request_options=request_options,
         )
@@ -1292,10 +1307,10 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
     async def sapling_simplify(
         self,
-        body: ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict,
+        body: ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingSimplifyErrorBody]:
+    ) -> ApiResult[ApiV1SimplifyResponse, SaplingSimplifyErrorBody]:
         """Rewrite a text in plain language at a target reading level, keeping all of its content, structure and
         language (nothing is summarized or dropped). Returns simplified (the rewrite) plus a before/after readability
         block (Flesch-Kincaid grade and reading ease) when the language supports it, so the improvement is verifiable.
@@ -1313,19 +1328,21 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="POST",
             url_template=self._server.default("/api/v1/simplify"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict](body),
+            body=json_body[ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict](
+                body
+            ),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1ClassifyResponse],
+            decoder=async_json_decoder[ApiV1SimplifyResponse],
             error_mapper=sapling_simplify_error_mapper,
             request_options=request_options,
         )
 
     async def sapling_summarize(
         self,
-        body: ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict,
+        body: ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingSummarizeErrorBody]:
+    ) -> ApiResult[ApiV1SummarizeResponse, SaplingSummarizeErrorBody]:
         """Summarize a longer text, webpage or email thread (HTML input is accepted and flattened). Returns a prose
         ``summary`` plus a ``key_points`` list, sized by the optional ``length`` option.
 
@@ -1340,9 +1357,11 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="POST",
             url_template=self._server.default("/api/v1/summarize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict](body),
+            body=json_body[ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict](
+                body
+            ),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1ClassifyResponse],
+            decoder=async_json_decoder[ApiV1SummarizeResponse],
             error_mapper=sapling_summarize_error_mapper,
             request_options=request_options,
         )
@@ -1385,7 +1404,7 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/file-summarize"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -1400,10 +1419,10 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
     async def sapling_translate(
         self,
-        body: ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict,
+        body: ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1ClassifyResponse, SaplingTranslateErrorBody]:
+    ) -> ApiResult[ApiV1TranslateResponse, SaplingTranslateErrorBody]:
         """Translate a text into a target language with an LLM. Returns translation, the detected source language
         (source_lang code + source_lang_name; the detection is reported, never guessed from the hint) and the normalized
         target (target_lang, target_lang_name). Line breaks, markup and placeholders are preserved in place. target_lang
@@ -1422,9 +1441,11 @@ class AsyncGenerationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="POST",
             url_template=self._server.default("/api/v1/translate"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict](body),
+            body=json_body[ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict](
+                body
+            ),
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2)),
-            decoder=async_json_decoder[ApiV1ClassifyResponse],
+            decoder=async_json_decoder[ApiV1TranslateResponse],
             error_mapper=sapling_translate_error_mapper,
             request_options=request_options,
         )

@@ -8,6 +8,8 @@ from .enums.formality import FormalityOrStr
 
 class ApiV1TranslateRequest(SdkBaseModel):
     formality: Optional[FormalityOrStr] = UNSET
+    """Optional register: "formal" (vous/Sie/usted) or "informal" (tu/du/tú). Omit for the model default."""
+
     key: Optional[str] = UNSET
     """Sapling API key. Required when no "Authorization: Bearer <key>" header is sent; when both are sent, the body key
     takes precedence over the header."""

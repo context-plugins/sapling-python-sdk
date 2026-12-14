@@ -15,14 +15,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1AccountStatusResponse`
 - **Returns (raw)**: `ApiResult[ApiV1AccountStatusResponse, SaplingAccountStatusErrorBody]`
 - **Error**: `SaplingAccountStatusErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [401, 403, 500] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [401, 403, 500] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1AccountStatusResponse` | `sapling/models/api_v1_account_status_response.py` |
 | `SaplingAccountStatusErrorBody` | `sapling/errors/sapling_account_status_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 
 ### client.account.sapling_account_status_post
 
@@ -33,7 +33,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1AccountStatusResponse`
 - **Returns (raw)**: `ApiResult[ApiV1AccountStatusResponse, SaplingAccountStatusPostErrorBody]`
 - **Error**: `SaplingAccountStatusPostErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [401, 403, 500] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [401, 403, 500] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -42,7 +42,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1AccountStatusResponse` | `sapling/models/api_v1_account_status_response.py` |
 | `SaplingAccountStatusPostErrorBody` | `sapling/errors/sapling_account_status_post_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 
 ### client.account.sapling_api_endpoint_usage
 
@@ -54,7 +54,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1ReportingApiEndpointUsageResponse`
 - **Returns (raw)**: `ApiResult[ApiV1ReportingApiEndpointUsageResponse, SaplingApiEndpointUsageErrorBody]`
 - **Error**: `SaplingApiEndpointUsageErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -63,8 +63,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1ReportingApiEndpointUsageResponse` | `sapling/models/api_v1_reporting_api_endpoint_usage_response.py` |
 | `SaplingApiEndpointUsageErrorBody` | `sapling/errors/sapling_api_endpoint_usage_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.account.sapling_api_quota_usage
 
@@ -76,7 +76,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1ReportingApiQuotaUsageResponse`
 - **Returns (raw)**: `ApiResult[ApiV1ReportingApiQuotaUsageResponse, SaplingApiQuotaUsageErrorBody]`
 - **Error**: `SaplingApiQuotaUsageErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -85,7 +85,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1ReportingApiQuotaUsageResponse` | `sapling/models/api_v1_reporting_api_quota_usage_response.py` |
 | `SaplingApiQuotaUsageErrorBody` | `sapling/errors/sapling_api_quota_usage_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.account.sapling_api_usage
 
@@ -96,7 +96,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1ReportingApiUsageResponse`
 - **Returns (raw)**: `ApiResult[ApiV1ReportingApiUsageResponse, SaplingApiUsageErrorBody]`
 - **Error**: `SaplingApiUsageErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -105,7 +105,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1ReportingApiUsageResponse` | `sapling/models/api_v1_reporting_api_usage_response.py` |
 | `SaplingApiUsageErrorBody` | `sapling/errors/sapling_api_usage_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
 
 ### client.account.sapling_api_user_activity
 
@@ -117,7 +117,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1ReportingApiUserActivityResponse`
 - **Returns (raw)**: `ApiResult[ApiV1ReportingApiUserActivityResponse, SaplingApiUserActivityErrorBody]`
 - **Error**: `SaplingApiUserActivityErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -126,6 +126,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1ReportingApiUserActivityResponse` | `sapling/models/api_v1_reporting_api_user_activity_response.py` |
 | `SaplingApiUserActivityErrorBody` | `sapling/errors/sapling_api_user_activity_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 

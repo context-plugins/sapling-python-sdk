@@ -3,15 +3,17 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.result1 import Result1OrStr
-from .usage_variant_qtdtqd import UsageVariantQtdtqd, UsageVariantQtdtqdDict
+from .enums.result_sapling_generation_api import ResultSaplingGenerationApiOrStr
+from .usage import Usage, UsageDict
 
 
 class ApiV1EditsRejectResponse(SdkBaseModel):
-    result: Optional[Result1OrStr] = UNSET
-    usage: Optional[UsageVariantQtdtqd] = UNSET
+    result: Optional[ResultSaplingGenerationApiOrStr] = UNSET
+    usage: Optional[Usage] = UNSET
+    """Present only when the request sent return_usage: true. characters is the billable character count the request
+    submitted; see the return_usage request field for the exact semantics."""
 
 
 class ApiV1EditsRejectResponseDict(TypedDict):
-    result: NotRequired[Result1OrStr]
-    usage: NotRequired[UsageVariantQtdtqdDict]
+    result: NotRequired[ResultSaplingGenerationApiOrStr]
+    usage: NotRequired[UsageDict]

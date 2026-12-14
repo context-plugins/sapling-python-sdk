@@ -14,6 +14,8 @@ class ApiV1RephraseRequest(SdkBaseModel):
     takes precedence over the header."""
 
     mapping: Optional[MappingModelOrStr] = UNSET
+    """Transformation to apply. Defaults to "paraphrase"."""
+
     num_results: Optional[int] = UNSET
     """Number of alternatives to return (default 5)."""
 
@@ -26,10 +28,13 @@ class ApiV1RephraseRequest(SdkBaseModel):
     usage field (such as account/status or completion token usage) is preserved unchanged."""
 
     tense_mapping: Optional[TenseMappingOrStr] = UNSET
+    """Target tense. Only used with mapping="switch_tense"."""
+
     text: str
     """The text to process. Plain text or HTML (tags are handled server-side)."""
 
     tone_mapping: Optional[ToneMappingOrStr] = UNSET
+    """Target tone. Only used with mapping="switch_tone"."""
 
 
 class ApiV1RephraseRequestDict(TypedDict):

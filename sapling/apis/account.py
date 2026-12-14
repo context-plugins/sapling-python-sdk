@@ -82,7 +82,7 @@ class Account:
                 accepted by this operation; send an API key. Rate limited. Wait retry_after seconds (also in the
                 Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | RateLimited1 | RawError``."""
+                ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_account_status(return_usage=return_usage, request_options=request_options)
         )
@@ -110,7 +110,7 @@ class Account:
                 accepted by this operation; send an API key. Rate limited. Wait retry_after seconds (also in the
                 Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | RateLimited1 | RawError``."""
+                ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_account_status_post(body=body, request_options=request_options))
 
     def sapling_api_endpoint_usage(
@@ -144,7 +144,8 @@ class Account:
                 uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via the
                 Authorization header; a body-key-only request over the limit fails authentication instead (401), because
                 the key cannot be read from the oversized body. Unexpected server error. Report persistent occurrences
-                to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                RawError``."""
         return unwrap(self._with_raw_response.sapling_api_endpoint_usage(body, request_options=request_options))
 
     def sapling_api_quota_usage(
@@ -176,7 +177,8 @@ class Account:
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). The
                 requested window reaches further back than the maximum reporting range (about one year). MCP OAuth
                 access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(self._with_raw_response.sapling_api_quota_usage(body, request_options=request_options))
 
     def sapling_api_usage(
@@ -207,7 +209,7 @@ class Account:
                 numeric ``retry_after`` field (whose presence also distinguishes the two cases). The requested window
                 reaches further back than the maximum reporting range (about one year). MCP OAuth access tokens are not
                 accepted by this operation; send an API key. Unexpected server error. Report persistent occurrences to
-                support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(self._with_raw_response.sapling_api_usage(body=body, request_options=request_options))
 
     def sapling_api_user_activity(
@@ -243,7 +245,8 @@ class Account:
                 uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via the
                 Authorization header; a body-key-only request over the limit fails authentication instead (401), because
                 the key cannot be read from the oversized body. Unexpected server error. Report persistent occurrences
-                to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                RawError``."""
         return unwrap(self._with_raw_response.sapling_api_user_activity(body, request_options=request_options))
 
     @property
@@ -276,7 +279,7 @@ class AsyncAccount:
                 accepted by this operation; send an API key. Rate limited. Wait retry_after seconds (also in the
                 Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | RateLimited1 | RawError``."""
+                ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_account_status(
                 return_usage=return_usage, request_options=request_options
@@ -306,7 +309,7 @@ class AsyncAccount:
                 accepted by this operation; send an API key. Rate limited. Wait retry_after seconds (also in the
                 Retry-After header) and retry. If retry_after is absent, the request exceeds the bucket capacity and can
                 never succeed unchanged. Unexpected server error. Report persistent occurrences to support@sapling.ai.
-                ``error`` is ``Error | RateLimited1 | RawError``."""
+                ``error`` is ``Error | RateLimitedModel | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_account_status_post(body=body, request_options=request_options)
         )
@@ -342,7 +345,8 @@ class AsyncAccount:
                 uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via the
                 Authorization header; a body-key-only request over the limit fails authentication instead (401), because
                 the key cannot be read from the oversized body. Unexpected server error. Report persistent occurrences
-                to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                RawError``."""
         return unwrap(await self._with_raw_response.sapling_api_endpoint_usage(body, request_options=request_options))
 
     async def sapling_api_quota_usage(
@@ -374,7 +378,8 @@ class AsyncAccount:
                 carries a matching numeric ``retry_after`` field (whose presence also distinguishes the two cases). The
                 requested window reaches further back than the maximum reporting range (about one year). MCP OAuth
                 access tokens are not accepted by this operation; send an API key. Unexpected server error. Report
-                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                persistent occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel |
+                RawError``."""
         return unwrap(await self._with_raw_response.sapling_api_quota_usage(body, request_options=request_options))
 
     async def sapling_api_usage(
@@ -405,7 +410,7 @@ class AsyncAccount:
                 numeric ``retry_after`` field (whose presence also distinguishes the two cases). The requested window
                 reaches further back than the maximum reporting range (about one year). MCP OAuth access tokens are not
                 accepted by this operation; send an API key. Unexpected server error. Report persistent occurrences to
-                support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | RawError``."""
+                support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | RawError``."""
         return unwrap(await self._with_raw_response.sapling_api_usage(body=body, request_options=request_options))
 
     async def sapling_api_user_activity(
@@ -441,7 +446,8 @@ class AsyncAccount:
                 uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via the
                 Authorization header; a body-key-only request over the limit fails authentication instead (401), because
                 the key cannot be read from the oversized body. Unexpected server error. Report persistent occurrences
-                to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 | RawError``."""
+                to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
+                RawError``."""
         return unwrap(await self._with_raw_response.sapling_api_user_activity(body, request_options=request_options))
 
     @property

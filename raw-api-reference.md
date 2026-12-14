@@ -83,7 +83,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -169,7 +169,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -257,8 +257,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -344,7 +344,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -430,7 +430,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -516,8 +516,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -533,7 +533,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Analysis](sapling/apis/analysis.py)
 
 <details>
-<summary><code>def sapling_classify(body: ApiV1ClassifyRequestSaplingClassify | ApiV1ClassifyRequestSaplingClassifyDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingClassifyErrorBody]</code></summary>
+<summary><code>def sapling_classify(body: ApiV1ClassifyRequestSaplingClassifyOneOf | ApiV1ClassifyRequestSaplingClassifyOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingClassifyErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -587,7 +587,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1ClassifyRequestSaplingClassify](sapling/models/unions/api_v1_classify_request_sapling_classify.py) \| [ApiV1ClassifyRequestSaplingClassifyDict](sapling/models/unions/api_v1_classify_request_sapling_classify.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1ClassifyRequestSaplingClassifyOneOf](sapling/models/unions/api_v1_classify_request_sapling_classify_one_of.py) \| [ApiV1ClassifyRequestSaplingClassifyOneOfDict](sapling/models/unions/api_v1_classify_request_sapling_classify_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -609,9 +609,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -623,7 +623,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_delete_style_ruleset(content_type: ContentTypeOrStr, *, name: str | None = None, key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideRulesetsResponse, SaplingDeleteStyleRulesetErrorBody]</code></summary>
+<summary><code>def sapling_delete_style_ruleset(*, name: str | None = None, key: str | None = None, body: ApiV1StyleguideRulesetsRequest | ApiV1StyleguideRulesetsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideRulesetsResponse, SaplingDeleteStyleRulesetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -646,7 +646,7 @@ Delete a saved rule set by name. The name may be sent as a query parameter or as
 **Sync**
 
 ```python
-result = client.analysis.with_raw_response.sapling_delete_style_ruleset(ContentType.APPLICATION_JSON)
+result = client.analysis.with_raw_response.sapling_delete_style_ruleset()
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponse
@@ -657,7 +657,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.analysis.with_raw_response.sapling_delete_style_ruleset(ContentType.APPLICATION_JSON)
+result = await async_client.analysis.with_raw_response.sapling_delete_style_ruleset()
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponse
@@ -675,9 +675,9 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>content_type</code> | <code>[ContentTypeOrStr](sapling/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>name</code> | <code>str \| None</code> | Rule set name (alternatively in the body).<br>**Default**: <code>None</code> |
 | <code>key</code> | <code>str \| None</code> | Sapling API key, as an alternative to the "Authorization: Bearer <key>" header.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[ApiV1StyleguideRulesetsRequest](sapling/models/api_v1_styleguide_rulesets_request.py) \| [ApiV1StyleguideRulesetsRequestDict](sapling/models/api_v1_styleguide_rulesets_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -699,7 +699,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 404, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -711,7 +711,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_extract(body: ApiV1ExtractRequestSaplingExtract | ApiV1ExtractRequestSaplingExtractDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ExtractResponse, SaplingExtractErrorBody]</code></summary>
+<summary><code>def sapling_extract(body: ApiV1ExtractRequestSaplingExtractOneOf | ApiV1ExtractRequestSaplingExtractOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ExtractResponse, SaplingExtractErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -763,7 +763,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1ExtractRequestSaplingExtract](sapling/models/unions/api_v1_extract_request_sapling_extract.py) \| [ApiV1ExtractRequestSaplingExtractDict](sapling/models/unions/api_v1_extract_request_sapling_extract.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1ExtractRequestSaplingExtractOneOf](sapling/models/unions/api_v1_extract_request_sapling_extract_one_of.py) \| [ApiV1ExtractRequestSaplingExtractOneOfDict](sapling/models/unions/api_v1_extract_request_sapling_extract_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -785,9 +785,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -878,11 +878,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV1FileExtract400Error1](sapling/models/api_v1_file_extract400_error1.py)</code> |
+| 400 | <code>[ApiV1FileExtract400ErrorSaplingExtractFile](sapling/models/api_v1_file_extract400_error_sapling_extract_file.py)</code> |
 | 401, 403, 500, 502 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1FileExtract413ErrorSaplingExtractFile](sapling/models/api_v1_file_extract413_error_sapling_extract_file.py)</code> |
+| 429 | <code>[ApiV1FileExtract429ErrorSaplingExtractFile](sapling/models/api_v1_file_extract429_error_sapling_extract_file.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -894,7 +894,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_inclusive(body: ApiV1InclusiveRequestSaplingInclusive | ApiV1InclusiveRequestSaplingInclusiveDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1InclusiveResponse, SaplingInclusiveErrorBody]</code></summary>
+<summary><code>def sapling_inclusive(body: ApiV1InclusiveRequestSaplingInclusiveOneOf | ApiV1InclusiveRequestSaplingInclusiveOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1InclusiveResponse, SaplingInclusiveErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -948,7 +948,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1InclusiveRequestSaplingInclusive](sapling/models/unions/api_v1_inclusive_request_sapling_inclusive.py) \| [ApiV1InclusiveRequestSaplingInclusiveDict](sapling/models/unions/api_v1_inclusive_request_sapling_inclusive.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1InclusiveRequestSaplingInclusiveOneOf](sapling/models/unions/api_v1_inclusive_request_sapling_inclusive_one_of.py) \| [ApiV1InclusiveRequestSaplingInclusiveOneOfDict](sapling/models/unions/api_v1_inclusive_request_sapling_inclusive_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -970,9 +970,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -984,7 +984,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_list_style_rulesets(*, return_usage: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideRulesetsResponse1, SaplingListStyleRulesetsErrorBody]</code></summary>
+<summary><code>def sapling_list_style_rulesets(*, return_usage: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets, SaplingListStyleRulesetsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1010,7 +1010,7 @@ Rule sets saved for this account (or the key's team), usable by name via the `ru
 result = client.analysis.with_raw_response.sapling_list_style_rulesets()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingListStyleRulesetsErrorBody
 ```
@@ -1021,7 +1021,7 @@ match result:
 result = await async_client.analysis.with_raw_response.sapling_list_style_rulesets()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingListStyleRulesetsErrorBody
 ```
@@ -1047,9 +1047,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1StyleguideRulesetsResponse1](sapling/models/api_v1_styleguide_rulesets_response1.py), [SaplingListStyleRulesetsErrorBody](sapling/errors/sapling_list_style_rulesets_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets](sapling/models/api_v1_styleguide_rulesets_response_sapling_list_style_rulesets.py), [SaplingListStyleRulesetsErrorBody](sapling/errors/sapling_list_style_rulesets_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1StyleguideRulesetsResponse1](sapling/models/api_v1_styleguide_rulesets_response1.py)</code> -- Saved rule sets, ordered by name.
+**On `Success`**: `payload` is <code>[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets](sapling/models/api_v1_styleguide_rulesets_response_sapling_list_style_rulesets.py)</code> -- Saved rule sets, ordered by name.
 
 **On `Failure`**: `error` is <code>[SaplingListStyleRulesetsErrorBody](sapling/errors/sapling_list_style_rulesets_error.py)</code>
 
@@ -1058,7 +1058,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1070,7 +1070,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_quality(body: ApiV1QualityRequestSaplingQuality | ApiV1QualityRequestSaplingQualityDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1QualityResponse, SaplingQualityErrorBody]</code></summary>
+<summary><code>def sapling_quality(body: ApiV1QualityRequestSaplingQualityOneOf | ApiV1QualityRequestSaplingQualityOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1QualityResponse, SaplingQualityErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1122,7 +1122,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1QualityRequestSaplingQuality](sapling/models/unions/api_v1_quality_request_sapling_quality.py) \| [ApiV1QualityRequestSaplingQualityDict](sapling/models/unions/api_v1_quality_request_sapling_quality.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1QualityRequestSaplingQualityOneOf](sapling/models/unions/api_v1_quality_request_sapling_quality_one_of.py) \| [ApiV1QualityRequestSaplingQualityOneOfDict](sapling/models/unions/api_v1_quality_request_sapling_quality_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1144,9 +1144,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1236,8 +1236,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1249,7 +1249,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_save_style_ruleset(body: ApiV1StyleguideRulesetsRequest1 | ApiV1StyleguideRulesetsRequest1Dict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideRulesetsResponse2, SaplingSaveStyleRulesetErrorBody]</code></summary>
+<summary><code>def sapling_save_style_ruleset(body: ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset | ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset, SaplingSaveStyleRulesetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1273,11 +1273,11 @@ Upsert a named rule set (names match case-insensitively). An account can hold up
 
 ```python
 result = client.analysis.with_raw_response.sapling_save_style_ruleset(
-    ApiV1StyleguideRulesetsRequest1(name="some example string", rules=["some example string"])
+    ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset(name="some example string", rules=["some example string"])
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponse2
+        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSaveStyleRulesetErrorBody
 ```
@@ -1286,11 +1286,11 @@ match result:
 
 ```python
 result = await async_client.analysis.with_raw_response.sapling_save_style_ruleset(
-    ApiV1StyleguideRulesetsRequest1(name="some example string", rules=["some example string"])
+    ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset(name="some example string", rules=["some example string"])
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponse2
+        ...  # TODO: Handle 'payload' of type ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSaveStyleRulesetErrorBody
 ```
@@ -1305,7 +1305,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1StyleguideRulesetsRequest1](sapling/models/api_v1_styleguide_rulesets_request1.py) \| [ApiV1StyleguideRulesetsRequest1Dict](sapling/models/api_v1_styleguide_rulesets_request1.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset](sapling/models/api_v1_styleguide_rulesets_request_sapling_save_style_ruleset.py) \| [ApiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetDict](sapling/models/api_v1_styleguide_rulesets_request_sapling_save_style_ruleset.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1316,9 +1316,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1StyleguideRulesetsResponse2](sapling/models/api_v1_styleguide_rulesets_response2.py), [SaplingSaveStyleRulesetErrorBody](sapling/errors/sapling_save_style_ruleset_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset](sapling/models/api_v1_styleguide_rulesets_response_sapling_save_style_ruleset.py), [SaplingSaveStyleRulesetErrorBody](sapling/errors/sapling_save_style_ruleset_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1StyleguideRulesetsResponse2](sapling/models/api_v1_styleguide_rulesets_response2.py)</code> -- The saved rule set, and whether it was newly created.
+**On `Success`**: `payload` is <code>[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset](sapling/models/api_v1_styleguide_rulesets_response_sapling_save_style_ruleset.py)</code> -- The saved rule set, and whether it was newly created.
 
 **On `Failure`**: `error` is <code>[SaplingSaveStyleRulesetErrorBody](sapling/errors/sapling_save_style_ruleset_error.py)</code>
 
@@ -1327,8 +1327,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1416,9 +1416,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1504,9 +1504,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1594,8 +1594,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500, 502 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1607,7 +1607,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_styleguide(body: ApiV1StyleguideRequestSaplingStyleguide | ApiV1StyleguideRequestSaplingStyleguideDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideResponse, SaplingStyleguideErrorBody]</code></summary>
+<summary><code>def sapling_styleguide(body: ApiV1StyleguideRequestSaplingStyleguideOneOf | ApiV1StyleguideRequestSaplingStyleguideOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1StyleguideResponse, SaplingStyleguideErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1663,7 +1663,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1StyleguideRequestSaplingStyleguide](sapling/models/unions/api_v1_styleguide_request_sapling_styleguide.py) \| [ApiV1StyleguideRequestSaplingStyleguideDict](sapling/models/unions/api_v1_styleguide_request_sapling_styleguide.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1StyleguideRequestSaplingStyleguideOneOf](sapling/models/unions/api_v1_styleguide_request_sapling_styleguide_one_of.py) \| [ApiV1StyleguideRequestSaplingStyleguideOneOfDict](sapling/models/unions/api_v1_styleguide_request_sapling_styleguide_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1685,9 +1685,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 404, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1773,9 +1773,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1791,7 +1791,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Detection](sapling/apis/detection.py)
 
 <details>
-<summary><code>def sapling_ai_detect(body: ApiV1AidetectRequestSaplingAiDetect | ApiV1AidetectRequestSaplingAiDetectDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1AidetectResponse, SaplingAiDetectErrorBody]</code></summary>
+<summary><code>def sapling_ai_detect(body: ApiV1AidetectRequestSaplingAiDetectOneOf | ApiV1AidetectRequestSaplingAiDetectOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1AidetectResponse, SaplingAiDetectErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1845,7 +1845,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1AidetectRequestSaplingAiDetect](sapling/models/unions/api_v1_aidetect_request_sapling_ai_detect.py) \| [ApiV1AidetectRequestSaplingAiDetectDict](sapling/models/unions/api_v1_aidetect_request_sapling_ai_detect.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1AidetectRequestSaplingAiDetectOneOf](sapling/models/unions/api_v1_aidetect_request_sapling_ai_detect_one_of.py) \| [ApiV1AidetectRequestSaplingAiDetectOneOfDict](sapling/models/unions/api_v1_aidetect_request_sapling_ai_detect_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1867,9 +1867,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -1957,9 +1957,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 422, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2048,9 +2048,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
+| 400 | <code>[ApiV1DocxAidetect400ErrorSaplingAidetectDocx](sapling/models/api_v1_docx_aidetect400_error_sapling_aidetect_docx.py)</code> |
 | 401, 403, 429, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1DocxAidetect413ErrorSaplingAidetectDocx](sapling/models/api_v1_docx_aidetect413_error_sapling_aidetect_docx.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2139,9 +2140,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
+| 400 | <code>[ApiV1FileAidetect400ErrorSaplingAidetectFile](sapling/models/api_v1_file_aidetect400_error_sapling_aidetect_file.py)</code> |
 | 401, 403, 429, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1FileAidetect413ErrorSaplingAidetectFile](sapling/models/api_v1_file_aidetect413_error_sapling_aidetect_file.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2230,9 +2232,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
+| 400 | <code>[ApiV1PdfAidetect400ErrorSaplingAidetectPdf](sapling/models/api_v1_pdf_aidetect400_error_sapling_aidetect_pdf.py)</code> |
 | 401, 403, 429, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1PdfAidetect413ErrorSaplingAidetectPdf](sapling/models/api_v1_pdf_aidetect413_error_sapling_aidetect_pdf.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2244,7 +2247,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_detect_language(body: ApiV1LangdetectRequestSaplingDetectLanguage | ApiV1LangdetectRequestSaplingDetectLanguageDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingDetectLanguageErrorBody]</code></summary>
+<summary><code>def sapling_detect_language(body: ApiV1LangdetectRequestSaplingDetectLanguageOneOf | ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1LangdetectResponse, SaplingDetectLanguageErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2270,7 +2273,7 @@ Detect the language a text is written in. Returns an ISO 639-1 code, a confidenc
 result = client.detection.with_raw_response.sapling_detect_language(ApiV1LangdetectRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1LangdetectResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingDetectLanguageErrorBody
 ```
@@ -2283,7 +2286,7 @@ result = await async_client.detection.with_raw_response.sapling_detect_language(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1LangdetectResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingDetectLanguageErrorBody
 ```
@@ -2298,7 +2301,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1LangdetectRequestSaplingDetectLanguage](sapling/models/unions/api_v1_langdetect_request_sapling_detect_language.py) \| [ApiV1LangdetectRequestSaplingDetectLanguageDict](sapling/models/unions/api_v1_langdetect_request_sapling_detect_language.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1LangdetectRequestSaplingDetectLanguageOneOf](sapling/models/unions/api_v1_langdetect_request_sapling_detect_language_one_of.py) \| [ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict](sapling/models/unions/api_v1_langdetect_request_sapling_detect_language_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2309,9 +2312,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py), [SaplingDetectLanguageErrorBody](sapling/errors/sapling_detect_language_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1LangdetectResponse](sapling/models/api_v1_langdetect_response.py), [SaplingDetectLanguageErrorBody](sapling/errors/sapling_detect_language_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/langdetect/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
+**On `Success`**: `payload` is <code>[ApiV1LangdetectResponse](sapling/models/api_v1_langdetect_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/langdetect/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
 
 **On `Failure`**: `error` is <code>[SaplingDetectLanguageErrorBody](sapling/errors/sapling_detect_language_error.py)</code>
 
@@ -2320,8 +2323,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2333,7 +2336,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_detect_pii(body: ApiV1PiiRequest | ApiV1PiiRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1SentimentResponse, SaplingDetectPiiErrorBody]</code></summary>
+<summary><code>def sapling_detect_pii(body: ApiV1PiiRequest | ApiV1PiiRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1PiiResponse, SaplingDetectPiiErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2359,7 +2362,7 @@ Detect personally identifiable information (emails, phone numbers, US SSNs, cred
 result = client.detection.with_raw_response.sapling_detect_pii(ApiV1PiiRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1SentimentResponse
+        ...  # TODO: Handle 'payload' of type ApiV1PiiResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingDetectPiiErrorBody
 ```
@@ -2370,7 +2373,7 @@ match result:
 result = await async_client.detection.with_raw_response.sapling_detect_pii(ApiV1PiiRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1SentimentResponse
+        ...  # TODO: Handle 'payload' of type ApiV1PiiResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingDetectPiiErrorBody
 ```
@@ -2396,9 +2399,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1SentimentResponse](sapling/models/api_v1_sentiment_response.py), [SaplingDetectPiiErrorBody](sapling/errors/sapling_detect_pii_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1PiiResponse](sapling/models/api_v1_pii_response.py), [SaplingDetectPiiErrorBody](sapling/errors/sapling_detect_pii_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1SentimentResponse](sapling/models/api_v1_sentiment_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/pii/
+**On `Success`**: `payload` is <code>[ApiV1PiiResponse](sapling/models/api_v1_pii_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/pii/
 
 **On `Failure`**: `error` is <code>[SaplingDetectPiiErrorBody](sapling/errors/sapling_detect_pii_error.py)</code>
 
@@ -2407,9 +2410,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2421,7 +2424,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_ner(body: ApiV1NerRequestSaplingNer | ApiV1NerRequestSaplingNerDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingNerErrorBody]</code></summary>
+<summary><code>def sapling_ner(body: ApiV1NerRequestSaplingNerOneOf | ApiV1NerRequestSaplingNerOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1NerResponse, SaplingNerErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2447,7 +2450,7 @@ Find named entities in a text — people, organizations, locations, dates, times
 result = client.detection.with_raw_response.sapling_ner(ApiV1NerRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1NerResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingNerErrorBody
 ```
@@ -2458,7 +2461,7 @@ match result:
 result = await async_client.detection.with_raw_response.sapling_ner(ApiV1NerRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1NerResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingNerErrorBody
 ```
@@ -2473,7 +2476,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1NerRequestSaplingNer](sapling/models/unions/api_v1_ner_request_sapling_ner.py) \| [ApiV1NerRequestSaplingNerDict](sapling/models/unions/api_v1_ner_request_sapling_ner.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1NerRequestSaplingNerOneOf](sapling/models/unions/api_v1_ner_request_sapling_ner_one_of.py) \| [ApiV1NerRequestSaplingNerOneOfDict](sapling/models/unions/api_v1_ner_request_sapling_ner_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2484,9 +2487,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py), [SaplingNerErrorBody](sapling/errors/sapling_ner_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1NerResponse](sapling/models/api_v1_ner_response.py), [SaplingNerErrorBody](sapling/errors/sapling_ner_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/ner/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
+**On `Success`**: `payload` is <code>[ApiV1NerResponse](sapling/models/api_v1_ner_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/ner/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
 
 **On `Failure`**: `error` is <code>[SaplingNerErrorBody](sapling/errors/sapling_ner_error.py)</code>
 
@@ -2495,9 +2498,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2509,7 +2512,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_profanity(body: ApiV1SentimentRequest | ApiV1SentimentRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ProfanityResponse, SaplingProfanityErrorBody]</code></summary>
+<summary><code>def sapling_profanity(body: ApiV1ProfanityRequest | ApiV1ProfanityRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ProfanityResponse, SaplingProfanityErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2532,7 +2535,7 @@ Split text on whitespace and label each token 1 (profane) or 0. Not billed.
 **Sync**
 
 ```python
-result = client.detection.with_raw_response.sapling_profanity(ApiV1SentimentRequest(text="some example string"))
+result = client.detection.with_raw_response.sapling_profanity(ApiV1ProfanityRequest(text="some example string"))
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ApiV1ProfanityResponse
@@ -2544,7 +2547,7 @@ match result:
 
 ```python
 result = await async_client.detection.with_raw_response.sapling_profanity(
-    ApiV1SentimentRequest(text="some example string")
+    ApiV1ProfanityRequest(text="some example string")
 )
 match result:
     case Success(payload=payload):
@@ -2563,7 +2566,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SentimentRequest](sapling/models/api_v1_sentiment_request.py) \| [ApiV1SentimentRequestDict](sapling/models/api_v1_sentiment_request.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1ProfanityRequest](sapling/models/api_v1_profanity_request.py) \| [ApiV1ProfanityRequestDict](sapling/models/api_v1_profanity_request.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2585,8 +2588,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2598,7 +2601,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_safety(body: ApiV1SafetyRequestSaplingSafety | ApiV1SafetyRequestSaplingSafetyDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingSafetyErrorBody]</code></summary>
+<summary><code>def sapling_safety(body: ApiV1SafetyRequestSaplingSafetyOneOf | ApiV1SafetyRequestSaplingSafetyOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1SafetyResponse, SaplingSafetyErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2624,7 +2627,7 @@ Score a text for unsafe content across seven categories — toxicity, profanity,
 result = client.detection.with_raw_response.sapling_safety(ApiV1SafetyRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1SafetyResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSafetyErrorBody
 ```
@@ -2635,7 +2638,7 @@ match result:
 result = await async_client.detection.with_raw_response.sapling_safety(ApiV1SafetyRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1SafetyResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSafetyErrorBody
 ```
@@ -2650,7 +2653,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SafetyRequestSaplingSafety](sapling/models/unions/api_v1_safety_request_sapling_safety.py) \| [ApiV1SafetyRequestSaplingSafetyDict](sapling/models/unions/api_v1_safety_request_sapling_safety.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1SafetyRequestSaplingSafetyOneOf](sapling/models/unions/api_v1_safety_request_sapling_safety_one_of.py) \| [ApiV1SafetyRequestSaplingSafetyOneOfDict](sapling/models/unions/api_v1_safety_request_sapling_safety_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2661,9 +2664,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py), [SaplingSafetyErrorBody](sapling/errors/sapling_safety_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1SafetyResponse](sapling/models/api_v1_safety_response.py), [SaplingSafetyErrorBody](sapling/errors/sapling_safety_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/safety/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
+**On `Success`**: `payload` is <code>[ApiV1SafetyResponse](sapling/models/api_v1_safety_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/safety/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
 
 **On `Failure`**: `error` is <code>[SaplingSafetyErrorBody](sapling/errors/sapling_safety_error.py)</code>
 
@@ -2672,9 +2675,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2768,8 +2771,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2859,8 +2862,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -2949,9 +2952,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
+| 400 | <code>[ApiV1IngestDocxToText400ErrorSaplingDocxToText](sapling/models/api_v1_ingest_docx_to_text400_error_sapling_docx_to_text.py)</code> |
 | 401, 403, 429, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1IngestDocxToText413ErrorSaplingDocxToText](sapling/models/api_v1_ingest_docx_to_text413_error_sapling_docx_to_text.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3040,9 +3044,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
+| 400 | <code>[ApiV1IngestPdfToText400ErrorSaplingPdfToText](sapling/models/api_v1_ingest_pdf_to_text400_error_sapling_pdf_to_text.py)</code> |
 | 401, 403, 429, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1IngestPdfToText413ErrorSaplingPdfToText](sapling/models/api_v1_ingest_pdf_to_text413_error_sapling_pdf_to_text.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3296,10 +3301,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV1CompleteAcceptResponseSaplingAcceptCompletion](sapling/models/unions/api_v1_complete_accept_response_sapling_accept_completion.py)</code> |
+| 400 | <code>[ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf](sapling/models/unions/api_v1_complete_accept_response_sapling_accept_completion_any_of.py)</code> |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3311,7 +3316,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_autocomplete(body: ApiV1CompleteRequest | ApiV1CompleteRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1SentimentResponse, SaplingAutocompleteErrorBody]</code></summary>
+<summary><code>def sapling_autocomplete(body: ApiV1CompleteRequest | ApiV1CompleteRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1CompleteResponse, SaplingAutocompleteErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3337,7 +3342,7 @@ Predict how a partially written sentence continues. Send the trailing text the u
 result = client.generation.with_raw_response.sapling_autocomplete(ApiV1CompleteRequest(query="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1SentimentResponse
+        ...  # TODO: Handle 'payload' of type ApiV1CompleteResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAutocompleteErrorBody
 ```
@@ -3350,7 +3355,7 @@ result = await async_client.generation.with_raw_response.sapling_autocomplete(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1SentimentResponse
+        ...  # TODO: Handle 'payload' of type ApiV1CompleteResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAutocompleteErrorBody
 ```
@@ -3376,9 +3381,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1SentimentResponse](sapling/models/api_v1_sentiment_response.py), [SaplingAutocompleteErrorBody](sapling/errors/sapling_autocomplete_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1CompleteResponse](sapling/models/api_v1_complete_response.py), [SaplingAutocompleteErrorBody](sapling/errors/sapling_autocomplete_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1SentimentResponse](sapling/models/api_v1_sentiment_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/autocomplete/ An empty JSON array is returned when no completion is available (prediction failed or was shorter than the minimum length).
+**On `Success`**: `payload` is <code>[ApiV1CompleteResponse](sapling/models/api_v1_complete_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/autocomplete/ An empty JSON array is returned when no completion is available (prediction failed or was shorter than the minimum length).
 
 **On `Failure`**: `error` is <code>[SaplingAutocompleteErrorBody](sapling/errors/sapling_autocomplete_error.py)</code>
 
@@ -3387,9 +3392,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3477,9 +3482,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[ApiV1Paraphrase429ErrorSaplingParaphrase](sapling/models/api_v1_paraphrase429_error_sapling_paraphrase.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3491,7 +3496,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_rephrase(body: ApiV1RephraseRequest | ApiV1RephraseRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1SentimentResponse, SaplingRephraseErrorBody]</code></summary>
+<summary><code>def sapling_rephrase(body: ApiV1RephraseRequest | ApiV1RephraseRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1RephraseResponse, SaplingRephraseErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3517,7 +3522,7 @@ Generate alternative phrasings of a text. mapping selects the transformation (de
 result = client.generation.with_raw_response.sapling_rephrase(ApiV1RephraseRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1SentimentResponse
+        ...  # TODO: Handle 'payload' of type ApiV1RephraseResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingRephraseErrorBody
 ```
@@ -3530,7 +3535,7 @@ result = await async_client.generation.with_raw_response.sapling_rephrase(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1SentimentResponse
+        ...  # TODO: Handle 'payload' of type ApiV1RephraseResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingRephraseErrorBody
 ```
@@ -3556,9 +3561,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1SentimentResponse](sapling/models/api_v1_sentiment_response.py), [SaplingRephraseErrorBody](sapling/errors/sapling_rephrase_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1RephraseResponse](sapling/models/api_v1_rephrase_response.py), [SaplingRephraseErrorBody](sapling/errors/sapling_rephrase_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1SentimentResponse](sapling/models/api_v1_sentiment_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/rephrase/
+**On `Success`**: `payload` is <code>[ApiV1RephraseResponse](sapling/models/api_v1_rephrase_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/rephrase/
 
 **On `Failure`**: `error` is <code>[SaplingRephraseErrorBody](sapling/errors/sapling_rephrase_error.py)</code>
 
@@ -3567,9 +3572,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[ApiV1Rephrase429ErrorSaplingRephrase](sapling/models/api_v1_rephrase429_error_sapling_rephrase.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3659,9 +3664,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[ApiV1SentenceSplit429ErrorSaplingSentenceSplit](sapling/models/api_v1_sentence_split429_error_sapling_sentence_split.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3673,7 +3678,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_simplify(body: ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingSimplifyErrorBody]</code></summary>
+<summary><code>def sapling_simplify(body: ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1SimplifyResponse, SaplingSimplifyErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3699,7 +3704,7 @@ Rewrite a text in plain language at a target reading level, keeping all of its c
 result = client.generation.with_raw_response.sapling_simplify(ApiV1SimplifyRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1SimplifyResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSimplifyErrorBody
 ```
@@ -3712,7 +3717,7 @@ result = await async_client.generation.with_raw_response.sapling_simplify(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1SimplifyResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSimplifyErrorBody
 ```
@@ -3727,7 +3732,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SimplifyRequestSaplingSimplify](sapling/models/unions/api_v1_simplify_request_sapling_simplify.py) \| [ApiV1SimplifyRequestSaplingSimplifyDict](sapling/models/unions/api_v1_simplify_request_sapling_simplify.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1SimplifyRequestSaplingSimplifyOneOf](sapling/models/unions/api_v1_simplify_request_sapling_simplify_one_of.py) \| [ApiV1SimplifyRequestSaplingSimplifyOneOfDict](sapling/models/unions/api_v1_simplify_request_sapling_simplify_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -3738,9 +3743,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py), [SaplingSimplifyErrorBody](sapling/errors/sapling_simplify_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1SimplifyResponse](sapling/models/api_v1_simplify_response.py), [SaplingSimplifyErrorBody](sapling/errors/sapling_simplify_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/simplify/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
+**On `Success`**: `payload` is <code>[ApiV1SimplifyResponse](sapling/models/api_v1_simplify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/simplify/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
 
 **On `Failure`**: `error` is <code>[SaplingSimplifyErrorBody](sapling/errors/sapling_simplify_error.py)</code>
 
@@ -3749,9 +3754,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3763,7 +3768,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_summarize(body: ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingSummarizeErrorBody]</code></summary>
+<summary><code>def sapling_summarize(body: ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1SummarizeResponse, SaplingSummarizeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3789,7 +3794,7 @@ Summarize a longer text, webpage or email thread (HTML input is accepted and fla
 result = client.generation.with_raw_response.sapling_summarize(ApiV1SummarizeRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1SummarizeResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSummarizeErrorBody
 ```
@@ -3802,7 +3807,7 @@ result = await async_client.generation.with_raw_response.sapling_summarize(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1SummarizeResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingSummarizeErrorBody
 ```
@@ -3817,7 +3822,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SummarizeRequestSaplingSummarize](sapling/models/unions/api_v1_summarize_request_sapling_summarize.py) \| [ApiV1SummarizeRequestSaplingSummarizeDict](sapling/models/unions/api_v1_summarize_request_sapling_summarize.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1SummarizeRequestSaplingSummarizeOneOf](sapling/models/unions/api_v1_summarize_request_sapling_summarize_one_of.py) \| [ApiV1SummarizeRequestSaplingSummarizeOneOfDict](sapling/models/unions/api_v1_summarize_request_sapling_summarize_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -3828,9 +3833,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py), [SaplingSummarizeErrorBody](sapling/errors/sapling_summarize_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1SummarizeResponse](sapling/models/api_v1_summarize_response.py), [SaplingSummarizeErrorBody](sapling/errors/sapling_summarize_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/summarize/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
+**On `Success`**: `payload` is <code>[ApiV1SummarizeResponse](sapling/models/api_v1_summarize_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/summarize/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
 
 **On `Failure`**: `error` is <code>[SaplingSummarizeErrorBody](sapling/errors/sapling_summarize_error.py)</code>
 
@@ -3839,9 +3844,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[ApiV1Summarize429ErrorSaplingSummarize](sapling/models/api_v1_summarize429_error_sapling_summarize.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3930,11 +3935,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV1FileExtract400Error1](sapling/models/api_v1_file_extract400_error1.py)</code> |
+| 400 | <code>[ApiV1FileSummarize400ErrorSaplingSummarizeFile](sapling/models/api_v1_file_summarize400_error_sapling_summarize_file.py)</code> |
 | 401, 403, 500, 502 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[ApiV1FileExtract413Error1](sapling/models/api_v1_file_extract413_error1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[ApiV1FileSummarize413ErrorSaplingSummarizeFile](sapling/models/api_v1_file_summarize413_error_sapling_summarize_file.py)</code> |
+| 429 | <code>[ApiV1FileSummarize429ErrorSaplingSummarizeFile](sapling/models/api_v1_file_summarize429_error_sapling_summarize_file.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -3946,7 +3951,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_translate(body: ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1ClassifyResponse, SaplingTranslateErrorBody]</code></summary>
+<summary><code>def sapling_translate(body: ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1TranslateResponse, SaplingTranslateErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3972,7 +3977,7 @@ Translate a text into a target language with an LLM. Returns translation, the de
 result = client.generation.with_raw_response.sapling_translate(ApiV1TranslateRequest(text="some example string"))
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1TranslateResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingTranslateErrorBody
 ```
@@ -3985,7 +3990,7 @@ result = await async_client.generation.with_raw_response.sapling_translate(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1ClassifyResponse
+        ...  # TODO: Handle 'payload' of type ApiV1TranslateResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingTranslateErrorBody
 ```
@@ -4000,7 +4005,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1TranslateRequestSaplingTranslate](sapling/models/unions/api_v1_translate_request_sapling_translate.py) \| [ApiV1TranslateRequestSaplingTranslateDict](sapling/models/unions/api_v1_translate_request_sapling_translate.py)</code> | The request body. |
+| <code>body</code> | <code>[ApiV1TranslateRequestSaplingTranslateOneOf](sapling/models/unions/api_v1_translate_request_sapling_translate_one_of.py) \| [ApiV1TranslateRequestSaplingTranslateOneOfDict](sapling/models/unions/api_v1_translate_request_sapling_translate_one_of.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](sapling/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -4011,9 +4016,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py), [SaplingTranslateErrorBody](sapling/errors/sapling_translate_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1TranslateResponse](sapling/models/api_v1_translate_response.py), [SaplingTranslateErrorBody](sapling/errors/sapling_translate_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1ClassifyResponse](sapling/models/api_v1_classify_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/translate/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
+**On `Success`**: `payload` is <code>[ApiV1TranslateResponse](sapling/models/api_v1_translate_response.py)</code> -- Successful response. Field-level schemas and examples: https://sapling.ai/docs/api/translate/ A batch (`texts`) request answers {"results": [...]} instead: one single-text response per input text, in input order.
 
 **On `Failure`**: `error` is <code>[SaplingTranslateErrorBody](sapling/errors/sapling_translate_error.py)</code>
 
@@ -4022,9 +4027,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500, 502, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4118,10 +4123,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV1EditsAcceptResponseSaplingAcceptEdit](sapling/models/unions/api_v1_edits_accept_response_sapling_accept_edit.py)</code> |
+| 400 | <code>[ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf](sapling/models/unions/api_v1_edits_accept_response_sapling_accept_edit_any_of.py)</code> |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4133,7 +4138,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_add_custom_filter(body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1CustomFilterResponse1, SaplingAddCustomFilterErrorBody]</code></summary>
+<summary><code>def sapling_add_custom_filter(body: ApiV1CustomFilterRequest | ApiV1CustomFilterRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1CustomFilterResponseSaplingAddCustomFilter, SaplingAddCustomFilterErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4159,7 +4164,7 @@ Suppress suggestions that change `inp` into `out`. Note the request keys are `in
 result = client.proofreading.with_raw_response.sapling_add_custom_filter(ApiV1CustomFilterRequest())
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1CustomFilterResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1CustomFilterResponseSaplingAddCustomFilter
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAddCustomFilterErrorBody
 ```
@@ -4170,7 +4175,7 @@ match result:
 result = await async_client.proofreading.with_raw_response.sapling_add_custom_filter(ApiV1CustomFilterRequest())
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1CustomFilterResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1CustomFilterResponseSaplingAddCustomFilter
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAddCustomFilterErrorBody
 ```
@@ -4196,9 +4201,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1CustomFilterResponse1](sapling/models/api_v1_custom_filter_response1.py), [SaplingAddCustomFilterErrorBody](sapling/errors/sapling_add_custom_filter_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1CustomFilterResponseSaplingAddCustomFilter](sapling/models/api_v1_custom_filter_response_sapling_add_custom_filter.py), [SaplingAddCustomFilterErrorBody](sapling/errors/sapling_add_custom_filter_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1CustomFilterResponse1](sapling/models/api_v1_custom_filter_response1.py)</code> -- The created filter.
+**On `Success`**: `payload` is <code>[ApiV1CustomFilterResponseSaplingAddCustomFilter](sapling/models/api_v1_custom_filter_response_sapling_add_custom_filter.py)</code> -- The created filter.
 
 **On `Failure`**: `error` is <code>[SaplingAddCustomFilterErrorBody](sapling/errors/sapling_add_custom_filter_error.py)</code>
 
@@ -4207,8 +4212,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4220,7 +4225,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_add_custom_mapping(body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1CustomMappingResponse1, SaplingAddCustomMappingErrorBody]</code></summary>
+<summary><code>def sapling_add_custom_mapping(body: ApiV1CustomMappingRequest | ApiV1CustomMappingRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1CustomMappingResponseSaplingAddCustomMapping, SaplingAddCustomMappingErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4248,7 +4253,7 @@ result = client.proofreading.with_raw_response.sapling_add_custom_mapping(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1CustomMappingResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1CustomMappingResponseSaplingAddCustomMapping
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAddCustomMappingErrorBody
 ```
@@ -4261,7 +4266,7 @@ result = await async_client.proofreading.with_raw_response.sapling_add_custom_ma
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1CustomMappingResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1CustomMappingResponseSaplingAddCustomMapping
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAddCustomMappingErrorBody
 ```
@@ -4287,9 +4292,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1CustomMappingResponse1](sapling/models/api_v1_custom_mapping_response1.py), [SaplingAddCustomMappingErrorBody](sapling/errors/sapling_add_custom_mapping_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1CustomMappingResponseSaplingAddCustomMapping](sapling/models/api_v1_custom_mapping_response_sapling_add_custom_mapping.py), [SaplingAddCustomMappingErrorBody](sapling/errors/sapling_add_custom_mapping_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1CustomMappingResponse1](sapling/models/api_v1_custom_mapping_response1.py)</code> -- The created mapping.
+**On `Success`**: `payload` is <code>[ApiV1CustomMappingResponseSaplingAddCustomMapping](sapling/models/api_v1_custom_mapping_response_sapling_add_custom_mapping.py)</code> -- The created mapping.
 
 **On `Failure`**: `error` is <code>[SaplingAddCustomMappingErrorBody](sapling/errors/sapling_add_custom_mapping_error.py)</code>
 
@@ -4298,8 +4303,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4311,7 +4316,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sapling_add_dictionary_entry(body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1DictionaryResponse1, SaplingAddDictionaryEntryErrorBody]</code></summary>
+<summary><code>def sapling_add_dictionary_entry(body: ApiV1DictionaryRequest | ApiV1DictionaryRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV1DictionaryResponseSaplingAddDictionaryEntry, SaplingAddDictionaryEntryErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4339,7 +4344,7 @@ result = client.proofreading.with_raw_response.sapling_add_dictionary_entry(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1DictionaryResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1DictionaryResponseSaplingAddDictionaryEntry
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAddDictionaryEntryErrorBody
 ```
@@ -4352,7 +4357,7 @@ result = await async_client.proofreading.with_raw_response.sapling_add_dictionar
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ApiV1DictionaryResponse1
+        ...  # TODO: Handle 'payload' of type ApiV1DictionaryResponseSaplingAddDictionaryEntry
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SaplingAddDictionaryEntryErrorBody
 ```
@@ -4378,9 +4383,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1DictionaryResponse1](sapling/models/api_v1_dictionary_response1.py), [SaplingAddDictionaryEntryErrorBody](sapling/errors/sapling_add_dictionary_entry_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](sapling/core/results.py)&#91;[ApiV1DictionaryResponseSaplingAddDictionaryEntry](sapling/models/api_v1_dictionary_response_sapling_add_dictionary_entry.py), [SaplingAddDictionaryEntryErrorBody](sapling/errors/sapling_add_dictionary_entry_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ApiV1DictionaryResponse1](sapling/models/api_v1_dictionary_response1.py)</code> -- The created entry.
+**On `Success`**: `payload` is <code>[ApiV1DictionaryResponseSaplingAddDictionaryEntry](sapling/models/api_v1_dictionary_response_sapling_add_dictionary_entry.py)</code> -- The created entry.
 
 **On `Failure`**: `error` is <code>[SaplingAddDictionaryEntryErrorBody](sapling/errors/sapling_add_dictionary_entry_error.py)</code>
 
@@ -4389,8 +4394,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4481,7 +4486,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4572,7 +4577,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4663,7 +4668,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4751,9 +4756,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4839,7 +4844,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -4925,7 +4930,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -5011,7 +5016,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -5101,10 +5106,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV1EditsRejectResponseSaplingRejectEdit](sapling/models/unions/api_v1_edits_reject_response_sapling_reject_edit.py)</code> |
+| 400 | <code>[ApiV1EditsRejectResponseSaplingRejectEditAnyOf](sapling/models/unions/api_v1_edits_reject_response_sapling_reject_edit_any_of.py)</code> |
 | 401, 403, 500 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>
@@ -5192,9 +5197,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 500, 503 | <code>[Error](sapling/models/error.py)</code> |
-| 402 | <code>[PaymentRequired1](sapling/models/payment_required1.py)</code> |
-| 413 | <code>[PayloadTooLarge1](sapling/models/payload_too_large1.py)</code> |
-| 429 | <code>[RateLimited1](sapling/models/rate_limited1.py)</code> |
+| 402 | <code>[PaymentRequiredModel](sapling/models/payment_required_model.py)</code> |
+| 413 | <code>[PayloadTooLargeModel](sapling/models/payload_too_large_model.py)</code> |
+| 429 | <code>[RateLimitedModel](sapling/models/rate_limited_model.py)</code> |
 | anything unmapped | <code>[RawError](sapling/core/results.py)</code> |
 
 </dd>

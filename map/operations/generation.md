@@ -16,7 +16,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1CompleteAcceptResponse`
 - **Returns (raw)**: `ApiResult[ApiV1CompleteAcceptResponse, SaplingAcceptCompletionErrorBody]`
 - **Error**: `SaplingAcceptCompletionErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV1CompleteAcceptResponseSaplingAcceptCompletion` [400] · `Error` [401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RawError` [anything unmapped]
+- **Error arms**: `ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf` [400] · `Error` [401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -24,10 +24,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1CompleteAcceptRequestDict` | `sapling/models/api_v1_complete_accept_request.py` |
 | `ApiV1CompleteAcceptResponse` | `sapling/models/api_v1_complete_accept_response.py` |
 | `SaplingAcceptCompletionErrorBody` | `sapling/errors/sapling_accept_completion_error.py` |
-| `ApiV1CompleteAcceptResponseSaplingAcceptCompletion` | `sapling/models/unions/api_v1_complete_accept_response_sapling_accept_completion.py` |
+| `ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf` | `sapling/models/unions/api_v1_complete_accept_response_sapling_accept_completion_any_of.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
 
 ### client.generation.sapling_autocomplete
 
@@ -36,21 +36,21 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def sapling_autocomplete(body: ApiV1CompleteRequest | ApiV1CompleteRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1SentimentResponse`
-- **Returns (raw)**: `ApiResult[ApiV1SentimentResponse, SaplingAutocompleteErrorBody]`
+- **Returns (parsed)**: `ApiV1CompleteResponse`
+- **Returns (raw)**: `ApiResult[ApiV1CompleteResponse, SaplingAutocompleteErrorBody]`
 - **Error**: `SaplingAutocompleteErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 500, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 500, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1CompleteRequest` | `sapling/models/api_v1_complete_request.py` |
 | `ApiV1CompleteRequestDict` | `sapling/models/api_v1_complete_request.py` |
-| `ApiV1SentimentResponse` | `sapling/models/api_v1_sentiment_response.py` |
+| `ApiV1CompleteResponse` | `sapling/models/api_v1_complete_response.py` |
 | `SaplingAutocompleteErrorBody` | `sapling/errors/sapling_autocomplete_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 
 ### client.generation.sapling_paraphrase
 
@@ -62,7 +62,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1ParaphraseResponse`
 - **Returns (raw)**: `ApiResult[ApiV1ParaphraseResponse, SaplingParaphraseErrorBody]`
 - **Error**: `SaplingParaphraseErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `ApiV1Paraphrase429ErrorSaplingParaphrase` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -71,9 +71,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1ParaphraseResponse` | `sapling/models/api_v1_paraphrase_response.py` |
 | `SaplingParaphraseErrorBody` | `sapling/errors/sapling_paraphrase_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `ApiV1Paraphrase429ErrorSaplingParaphrase` | `sapling/models/api_v1_paraphrase429_error_sapling_paraphrase.py` |
 
 ### client.generation.sapling_rephrase
 
@@ -82,21 +82,21 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def sapling_rephrase(body: ApiV1RephraseRequest | ApiV1RephraseRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1SentimentResponse`
-- **Returns (raw)**: `ApiResult[ApiV1SentimentResponse, SaplingRephraseErrorBody]`
+- **Returns (parsed)**: `ApiV1RephraseResponse`
+- **Returns (raw)**: `ApiResult[ApiV1RephraseResponse, SaplingRephraseErrorBody]`
 - **Error**: `SaplingRephraseErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 500, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 500, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `ApiV1Rephrase429ErrorSaplingRephrase` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1RephraseRequest` | `sapling/models/api_v1_rephrase_request.py` |
 | `ApiV1RephraseRequestDict` | `sapling/models/api_v1_rephrase_request.py` |
-| `ApiV1SentimentResponse` | `sapling/models/api_v1_sentiment_response.py` |
+| `ApiV1RephraseResponse` | `sapling/models/api_v1_rephrase_response.py` |
 | `SaplingRephraseErrorBody` | `sapling/errors/sapling_rephrase_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `ApiV1Rephrase429ErrorSaplingRephrase` | `sapling/models/api_v1_rephrase429_error_sapling_rephrase.py` |
 
 ### client.generation.sapling_sentence_split
 
@@ -108,7 +108,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1SentenceSplitResponse`
 - **Returns (raw)**: `ApiResult[ApiV1SentenceSplitResponse, SaplingSentenceSplitErrorBody]`
 - **Error**: `SaplingSentenceSplitErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 500] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `ApiV1SentenceSplit429ErrorSaplingSentenceSplit` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -117,55 +117,55 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1SentenceSplitResponse` | `sapling/models/api_v1_sentence_split_response.py` |
 | `SaplingSentenceSplitErrorBody` | `sapling/errors/sapling_sentence_split_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `ApiV1SentenceSplit429ErrorSaplingSentenceSplit` | `sapling/models/api_v1_sentence_split429_error_sapling_sentence_split.py` |
 
 ### client.generation.sapling_simplify
 
 - **Route**: `POST /api/v1/simplify`
 - **Auth**: `bearer_auth` OR `oauth2`, optional — sent without a credential when none is configured
-- **Signature**: `def sapling_simplify(body: ApiV1SimplifyRequestSaplingSimplify | ApiV1SimplifyRequestSaplingSimplifyDict, *, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def sapling_simplify(body: ApiV1SimplifyRequestSaplingSimplifyOneOf | ApiV1SimplifyRequestSaplingSimplifyOneOfDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1ClassifyResponse`
-- **Returns (raw)**: `ApiResult[ApiV1ClassifyResponse, SaplingSimplifyErrorBody]`
+- **Returns (parsed)**: `ApiV1SimplifyResponse`
+- **Returns (raw)**: `ApiResult[ApiV1SimplifyResponse, SaplingSimplifyErrorBody]`
 - **Error**: `SaplingSimplifyErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 500, 502, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 500, 502, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV1SimplifyRequestSaplingSimplify` | `sapling/models/unions/api_v1_simplify_request_sapling_simplify.py` |
-| `ApiV1SimplifyRequestSaplingSimplifyDict` | `sapling/models/unions/api_v1_simplify_request_sapling_simplify.py` |
-| `ApiV1ClassifyResponse` | `sapling/models/api_v1_classify_response.py` |
+| `ApiV1SimplifyRequestSaplingSimplifyOneOf` | `sapling/models/unions/api_v1_simplify_request_sapling_simplify_one_of.py` |
+| `ApiV1SimplifyRequestSaplingSimplifyOneOfDict` | `sapling/models/unions/api_v1_simplify_request_sapling_simplify_one_of.py` |
+| `ApiV1SimplifyResponse` | `sapling/models/api_v1_simplify_response.py` |
 | `SaplingSimplifyErrorBody` | `sapling/errors/sapling_simplify_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 
 ### client.generation.sapling_summarize
 
 - **Route**: `POST /api/v1/summarize`
 - **Auth**: `bearer_auth` OR `oauth2`, optional — sent without a credential when none is configured
-- **Signature**: `def sapling_summarize(body: ApiV1SummarizeRequestSaplingSummarize | ApiV1SummarizeRequestSaplingSummarizeDict, *, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def sapling_summarize(body: ApiV1SummarizeRequestSaplingSummarizeOneOf | ApiV1SummarizeRequestSaplingSummarizeOneOfDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1ClassifyResponse`
-- **Returns (raw)**: `ApiResult[ApiV1ClassifyResponse, SaplingSummarizeErrorBody]`
+- **Returns (parsed)**: `ApiV1SummarizeResponse`
+- **Returns (raw)**: `ApiResult[ApiV1SummarizeResponse, SaplingSummarizeErrorBody]`
 - **Error**: `SaplingSummarizeErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 500, 502, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 500, 502, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `ApiV1Summarize429ErrorSaplingSummarize` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV1SummarizeRequestSaplingSummarize` | `sapling/models/unions/api_v1_summarize_request_sapling_summarize.py` |
-| `ApiV1SummarizeRequestSaplingSummarizeDict` | `sapling/models/unions/api_v1_summarize_request_sapling_summarize.py` |
-| `ApiV1ClassifyResponse` | `sapling/models/api_v1_classify_response.py` |
+| `ApiV1SummarizeRequestSaplingSummarizeOneOf` | `sapling/models/unions/api_v1_summarize_request_sapling_summarize_one_of.py` |
+| `ApiV1SummarizeRequestSaplingSummarizeOneOfDict` | `sapling/models/unions/api_v1_summarize_request_sapling_summarize_one_of.py` |
+| `ApiV1SummarizeResponse` | `sapling/models/api_v1_summarize_response.py` |
 | `SaplingSummarizeErrorBody` | `sapling/errors/sapling_summarize_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `ApiV1Summarize429ErrorSaplingSummarize` | `sapling/models/api_v1_summarize429_error_sapling_summarize.py` |
 
 ### client.generation.sapling_summarize_file
 
@@ -173,42 +173,42 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `bearer_auth`, optional — sent without a credential when none is configured
 - **Signature**: `def sapling_summarize_file(file: FileInput, *, return_usage_query: bool | None = False, key: str | None = None, json_params: FileInput | None = None, return_usage: bool | None = False, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `file`
-- **Params**: `return_usage_query` — query `return_usageQuery` · `key` — query · `file` — multipart file · `json_params` — multipart file `jsonParams` · `return_usage` — multipart field
+- **Params**: `return_usage_query` — query `return_usage` · `key` — query · `file` — multipart file · `json_params` — multipart file `jsonParams` · `return_usage` — multipart field
 - **Returns (parsed)**: `ApiV1FileSummarizeResponse`
 - **Returns (raw)**: `ApiResult[ApiV1FileSummarizeResponse, SaplingSummarizeFileErrorBody]`
 - **Error**: `SaplingSummarizeFileErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV1FileExtract400Error1` [400] · `Error` [401, 403, 500, 502] · `PaymentRequired1` [402] · `ApiV1FileExtract413Error1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `ApiV1FileSummarize400ErrorSaplingSummarizeFile` [400] · `Error` [401, 403, 500, 502] · `PaymentRequiredModel` [402] · `ApiV1FileSummarize413ErrorSaplingSummarizeFile` [413] · `ApiV1FileSummarize429ErrorSaplingSummarizeFile` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ApiV1FileSummarizeResponse` | `sapling/models/api_v1_file_summarize_response.py` |
 | `SaplingSummarizeFileErrorBody` | `sapling/errors/sapling_summarize_file_error.py` |
-| `ApiV1FileExtract400Error1` | `sapling/models/api_v1_file_extract400_error1.py` |
+| `ApiV1FileSummarize400ErrorSaplingSummarizeFile` | `sapling/models/api_v1_file_summarize400_error_sapling_summarize_file.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `ApiV1FileExtract413Error1` | `sapling/models/api_v1_file_extract413_error1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `ApiV1FileSummarize413ErrorSaplingSummarizeFile` | `sapling/models/api_v1_file_summarize413_error_sapling_summarize_file.py` |
+| `ApiV1FileSummarize429ErrorSaplingSummarizeFile` | `sapling/models/api_v1_file_summarize429_error_sapling_summarize_file.py` |
 
 ### client.generation.sapling_translate
 
 - **Route**: `POST /api/v1/translate`
 - **Auth**: `bearer_auth` OR `oauth2`, optional — sent without a credential when none is configured
-- **Signature**: `def sapling_translate(body: ApiV1TranslateRequestSaplingTranslate | ApiV1TranslateRequestSaplingTranslateDict, *, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def sapling_translate(body: ApiV1TranslateRequestSaplingTranslateOneOf | ApiV1TranslateRequestSaplingTranslateOneOfDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV1ClassifyResponse`
-- **Returns (raw)**: `ApiResult[ApiV1ClassifyResponse, SaplingTranslateErrorBody]`
+- **Returns (parsed)**: `ApiV1TranslateResponse`
+- **Returns (raw)**: `ApiResult[ApiV1TranslateResponse, SaplingTranslateErrorBody]`
 - **Error**: `SaplingTranslateErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 500, 502, 503] · `PaymentRequired1` [402] · `PayloadTooLarge1` [413] · `RateLimited1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 500, 502, 503] · `PaymentRequiredModel` [402] · `PayloadTooLargeModel` [413] · `RateLimitedModel` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV1TranslateRequestSaplingTranslate` | `sapling/models/unions/api_v1_translate_request_sapling_translate.py` |
-| `ApiV1TranslateRequestSaplingTranslateDict` | `sapling/models/unions/api_v1_translate_request_sapling_translate.py` |
-| `ApiV1ClassifyResponse` | `sapling/models/api_v1_classify_response.py` |
+| `ApiV1TranslateRequestSaplingTranslateOneOf` | `sapling/models/unions/api_v1_translate_request_sapling_translate_one_of.py` |
+| `ApiV1TranslateRequestSaplingTranslateOneOfDict` | `sapling/models/unions/api_v1_translate_request_sapling_translate_one_of.py` |
+| `ApiV1TranslateResponse` | `sapling/models/api_v1_translate_response.py` |
 | `SaplingTranslateErrorBody` | `sapling/errors/sapling_translate_error.py` |
 | `Error` | `sapling/models/error.py` |
-| `PaymentRequired1` | `sapling/models/payment_required1.py` |
-| `PayloadTooLarge1` | `sapling/models/payload_too_large1.py` |
-| `RateLimited1` | `sapling/models/rate_limited1.py` |
+| `PaymentRequiredModel` | `sapling/models/payment_required_model.py` |
+| `PayloadTooLargeModel` | `sapling/models/payload_too_large_model.py` |
+| `RateLimitedModel` | `sapling/models/rate_limited_model.py` |
 

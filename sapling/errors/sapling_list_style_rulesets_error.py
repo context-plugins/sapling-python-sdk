@@ -5,9 +5,9 @@ from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
 from ..models.error import Error
-from ..models.rate_limited1 import RateLimited1
+from ..models.rate_limited_model import RateLimitedModel
 
-SaplingListStyleRulesetsErrorBody: TypeAlias = Error | RateLimited1 | RawError
+SaplingListStyleRulesetsErrorBody: TypeAlias = Error | RateLimitedModel | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -17,7 +17,7 @@ class _SaplingListStyleRulesetsError:
             case 401 | 403 | 500:
                 return decode_json[Error](content)
             case 429:
-                return decode_json[RateLimited1](content)
+                return decode_json[RateLimitedModel](content)
             case _:
                 return RawError(status_code, content)
 

@@ -20,6 +20,8 @@ class Result(SdkBaseModel):
     score. Absent when sentence offsets are unavailable."""
 
     verdict: Optional[VerdictOrStr] = UNSET
+    """Plain-language summary: mixed when part of the text scores as AI (ai_fraction >= 0.2) or the overall score is >=
+    0.5 with less than 80% of the text scoring as AI. Absent if the text could not be scored."""
 
 
 class ResultDict(TypedDict):

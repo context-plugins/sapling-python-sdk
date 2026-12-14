@@ -9,7 +9,7 @@ class ApiV1CustomMappingRequest(SdkBaseModel):
     case_sensitive: bool = True
     """Whether matching is case sensitive. Defaults to true."""
 
-    description: Optional[str] = UNSET
+    description: str = ""
     """Shown to the user with the suggestion."""
 
     entry: str

@@ -37,6 +37,7 @@ class ApiV1EditsRequest(SdkBaseModel):
     """The text to process. Plain text or HTML (tags are handled server-side)."""
 
     variety: Optional[VarietyOrStr] = UNSET
+    """English variety to enforce, e.g. "us-variety" or "gb-variety". Optional."""
 
 
 class ApiV1EditsRequestDict(TypedDict):

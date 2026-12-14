@@ -1,102 +1,105 @@
-from .api_v1_aidetect_request_sapling_ai_detect import (
-    ApiV1AidetectRequestSaplingAiDetect,
-    ApiV1AidetectRequestSaplingAiDetectDict,
+from .api_v1_aidetect_request_sapling_ai_detect_one_of import (
+    ApiV1AidetectRequestSaplingAiDetectOneOf,
+    ApiV1AidetectRequestSaplingAiDetectOneOfDict,
 )
-from .api_v1_classify_request_sapling_classify import (
-    ApiV1ClassifyRequestSaplingClassify,
-    ApiV1ClassifyRequestSaplingClassifyDict,
+from .api_v1_classify_request_sapling_classify_one_of import (
+    ApiV1ClassifyRequestSaplingClassifyOneOf,
+    ApiV1ClassifyRequestSaplingClassifyOneOfDict,
 )
-from .api_v1_complete_accept_response_sapling_accept_completion import (
-    ApiV1CompleteAcceptResponseSaplingAcceptCompletion,
-    ApiV1CompleteAcceptResponseSaplingAcceptCompletionDict,
+from .api_v1_complete_accept_response_sapling_accept_completion_any_of import (
+    ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf,
+    ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOfDict,
 )
-from .api_v1_edits_accept_response_sapling_accept_edit import (
-    ApiV1EditsAcceptResponseSaplingAcceptEdit,
-    ApiV1EditsAcceptResponseSaplingAcceptEditDict,
+from .api_v1_edits_accept_response_sapling_accept_edit_any_of import (
+    ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf,
+    ApiV1EditsAcceptResponseSaplingAcceptEditAnyOfDict,
 )
-from .api_v1_edits_reject_response_sapling_reject_edit import (
-    ApiV1EditsRejectResponseSaplingRejectEdit,
-    ApiV1EditsRejectResponseSaplingRejectEditDict,
+from .api_v1_edits_reject_response_sapling_reject_edit_any_of import (
+    ApiV1EditsRejectResponseSaplingRejectEditAnyOf,
+    ApiV1EditsRejectResponseSaplingRejectEditAnyOfDict,
 )
-from .api_v1_extract_request_sapling_extract import (
-    ApiV1ExtractRequestSaplingExtract,
-    ApiV1ExtractRequestSaplingExtractDict,
+from .api_v1_extract_request_sapling_extract_one_of import (
+    ApiV1ExtractRequestSaplingExtractOneOf,
+    ApiV1ExtractRequestSaplingExtractOneOfDict,
 )
-from .api_v1_inclusive_request_sapling_inclusive import (
-    ApiV1InclusiveRequestSaplingInclusive,
-    ApiV1InclusiveRequestSaplingInclusiveDict,
+from .api_v1_inclusive_request_sapling_inclusive_one_of import (
+    ApiV1InclusiveRequestSaplingInclusiveOneOf,
+    ApiV1InclusiveRequestSaplingInclusiveOneOfDict,
 )
-from .api_v1_langdetect_request_sapling_detect_language import (
-    ApiV1LangdetectRequestSaplingDetectLanguage,
-    ApiV1LangdetectRequestSaplingDetectLanguageDict,
+from .api_v1_langdetect_request_sapling_detect_language_one_of import (
+    ApiV1LangdetectRequestSaplingDetectLanguageOneOf,
+    ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict,
 )
-from .api_v1_ner_request_sapling_ner import ApiV1NerRequestSaplingNer, ApiV1NerRequestSaplingNerDict
-from .api_v1_quality_request_sapling_quality import (
-    ApiV1QualityRequestSaplingQuality,
-    ApiV1QualityRequestSaplingQualityDict,
+from .api_v1_ner_request_sapling_ner_one_of import ApiV1NerRequestSaplingNerOneOf, ApiV1NerRequestSaplingNerOneOfDict
+from .api_v1_quality_request_sapling_quality_one_of import (
+    ApiV1QualityRequestSaplingQualityOneOf,
+    ApiV1QualityRequestSaplingQualityOneOfDict,
 )
-from .api_v1_safety_request_sapling_safety import ApiV1SafetyRequestSaplingSafety, ApiV1SafetyRequestSaplingSafetyDict
-from .api_v1_simplify_request_sapling_simplify import (
-    ApiV1SimplifyRequestSaplingSimplify,
-    ApiV1SimplifyRequestSaplingSimplifyDict,
+from .api_v1_safety_request_sapling_safety_one_of import (
+    ApiV1SafetyRequestSaplingSafetyOneOf,
+    ApiV1SafetyRequestSaplingSafetyOneOfDict,
 )
-from .api_v1_styleguide_request_sapling_styleguide import (
-    ApiV1StyleguideRequestSaplingStyleguide,
-    ApiV1StyleguideRequestSaplingStyleguideDict,
+from .api_v1_simplify_request_sapling_simplify_one_of import (
+    ApiV1SimplifyRequestSaplingSimplifyOneOf,
+    ApiV1SimplifyRequestSaplingSimplifyOneOfDict,
 )
-from .api_v1_summarize_request_sapling_summarize import (
-    ApiV1SummarizeRequestSaplingSummarize,
-    ApiV1SummarizeRequestSaplingSummarizeDict,
+from .api_v1_styleguide_request_sapling_styleguide_one_of import (
+    ApiV1StyleguideRequestSaplingStyleguideOneOf,
+    ApiV1StyleguideRequestSaplingStyleguideOneOfDict,
 )
-from .api_v1_translate_request_sapling_translate import (
-    ApiV1TranslateRequestSaplingTranslate,
-    ApiV1TranslateRequestSaplingTranslateDict,
+from .api_v1_summarize_request_sapling_summarize_one_of import (
+    ApiV1SummarizeRequestSaplingSummarizeOneOf,
+    ApiV1SummarizeRequestSaplingSummarizeOneOfDict,
+)
+from .api_v1_translate_request_sapling_translate_one_of import (
+    ApiV1TranslateRequestSaplingTranslateOneOf,
+    ApiV1TranslateRequestSaplingTranslateOneOfDict,
 )
 from .field_api_v1_extract_request import FieldApiV1ExtractRequest, FieldApiV1ExtractRequestDict
 from .label_api_v1_classify_request import LabelApiV1ClassifyRequest, LabelApiV1ClassifyRequestDict
 from .rule_api_v1_styleguide_request import RuleApiV1StyleguideRequest, RuleApiV1StyleguideRequestDict
-from .rule_api_v1_styleguide_rulesets_request1 import (
-    RuleApiV1StyleguideRulesetsRequest1,
-    RuleApiV1StyleguideRulesetsRequest1Dict,
+from .rule_api_v1_styleguide_rulesets_request_one_of import (
+    RuleApiV1StyleguideRulesetsRequestOneOf,
+    RuleApiV1StyleguideRulesetsRequestOneOfDict,
 )
 
 __all__ = [
-    "ApiV1AidetectRequestSaplingAiDetect",
-    "ApiV1AidetectRequestSaplingAiDetectDict",
-    "ApiV1ClassifyRequestSaplingClassify",
-    "ApiV1ClassifyRequestSaplingClassifyDict",
-    "ApiV1CompleteAcceptResponseSaplingAcceptCompletion",
-    "ApiV1CompleteAcceptResponseSaplingAcceptCompletionDict",
-    "ApiV1EditsAcceptResponseSaplingAcceptEdit",
-    "ApiV1EditsAcceptResponseSaplingAcceptEditDict",
-    "ApiV1EditsRejectResponseSaplingRejectEdit",
-    "ApiV1EditsRejectResponseSaplingRejectEditDict",
-    "ApiV1ExtractRequestSaplingExtract",
-    "ApiV1ExtractRequestSaplingExtractDict",
-    "ApiV1InclusiveRequestSaplingInclusive",
-    "ApiV1InclusiveRequestSaplingInclusiveDict",
-    "ApiV1LangdetectRequestSaplingDetectLanguage",
-    "ApiV1LangdetectRequestSaplingDetectLanguageDict",
-    "ApiV1NerRequestSaplingNer",
-    "ApiV1NerRequestSaplingNerDict",
-    "ApiV1QualityRequestSaplingQuality",
-    "ApiV1QualityRequestSaplingQualityDict",
-    "ApiV1SafetyRequestSaplingSafety",
-    "ApiV1SafetyRequestSaplingSafetyDict",
-    "ApiV1SimplifyRequestSaplingSimplify",
-    "ApiV1SimplifyRequestSaplingSimplifyDict",
-    "ApiV1StyleguideRequestSaplingStyleguide",
-    "ApiV1StyleguideRequestSaplingStyleguideDict",
-    "ApiV1SummarizeRequestSaplingSummarize",
-    "ApiV1SummarizeRequestSaplingSummarizeDict",
-    "ApiV1TranslateRequestSaplingTranslate",
-    "ApiV1TranslateRequestSaplingTranslateDict",
+    "ApiV1AidetectRequestSaplingAiDetectOneOf",
+    "ApiV1AidetectRequestSaplingAiDetectOneOfDict",
+    "ApiV1ClassifyRequestSaplingClassifyOneOf",
+    "ApiV1ClassifyRequestSaplingClassifyOneOfDict",
+    "ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf",
+    "ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOfDict",
+    "ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf",
+    "ApiV1EditsAcceptResponseSaplingAcceptEditAnyOfDict",
+    "ApiV1EditsRejectResponseSaplingRejectEditAnyOf",
+    "ApiV1EditsRejectResponseSaplingRejectEditAnyOfDict",
+    "ApiV1ExtractRequestSaplingExtractOneOf",
+    "ApiV1ExtractRequestSaplingExtractOneOfDict",
+    "ApiV1InclusiveRequestSaplingInclusiveOneOf",
+    "ApiV1InclusiveRequestSaplingInclusiveOneOfDict",
+    "ApiV1LangdetectRequestSaplingDetectLanguageOneOf",
+    "ApiV1LangdetectRequestSaplingDetectLanguageOneOfDict",
+    "ApiV1NerRequestSaplingNerOneOf",
+    "ApiV1NerRequestSaplingNerOneOfDict",
+    "ApiV1QualityRequestSaplingQualityOneOf",
+    "ApiV1QualityRequestSaplingQualityOneOfDict",
+    "ApiV1SafetyRequestSaplingSafetyOneOf",
+    "ApiV1SafetyRequestSaplingSafetyOneOfDict",
+    "ApiV1SimplifyRequestSaplingSimplifyOneOf",
+    "ApiV1SimplifyRequestSaplingSimplifyOneOfDict",
+    "ApiV1StyleguideRequestSaplingStyleguideOneOf",
+    "ApiV1StyleguideRequestSaplingStyleguideOneOfDict",
+    "ApiV1SummarizeRequestSaplingSummarizeOneOf",
+    "ApiV1SummarizeRequestSaplingSummarizeOneOfDict",
+    "ApiV1TranslateRequestSaplingTranslateOneOf",
+    "ApiV1TranslateRequestSaplingTranslateOneOfDict",
     "FieldApiV1ExtractRequest",
     "FieldApiV1ExtractRequestDict",
     "LabelApiV1ClassifyRequest",
     "LabelApiV1ClassifyRequestDict",
     "RuleApiV1StyleguideRequest",
     "RuleApiV1StyleguideRequestDict",
-    "RuleApiV1StyleguideRulesetsRequest1",
-    "RuleApiV1StyleguideRulesetsRequest1Dict",
+    "RuleApiV1StyleguideRulesetsRequestOneOf",
+    "RuleApiV1StyleguideRulesetsRequestOneOfDict",
 ]

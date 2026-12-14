@@ -211,7 +211,7 @@ except ApiError as e:
         case Error():
             # Handle 401, 403, 500.
             print(e.status_code, e.error)
-        case RateLimited1():
+        case RateLimitedModel():
             # Handle 429.
             print(e.status_code, e.error)
         case RawError():
@@ -281,8 +281,8 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 154 | `sapling/models/` |
-| Enums (`Enum` over `str` / `int`) — Python member names + wire values | 21 | `sapling/models/enums/` |
+| Models (`SdkBaseModel` pydantic classes) | 184 | `sapling/models/` |
+| Enums (`Enum` over `str` / `int`) — Python member names + wire values | 20 | `sapling/models/enums/` |
 | Unions (plain) — `TypeAlias` over the arms | 19 | `sapling/models/unions/` |
 | Error aliases (one per Case A operation) | 56 | `sapling/errors/` |
 

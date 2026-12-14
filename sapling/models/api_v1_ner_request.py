@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type1 import Type1OrStr
+from .enums.type_sapling_detection_api import TypeSaplingDetectionApiOrStr
 
 
 class ApiV1NerRequest(SdkBaseModel):
@@ -28,7 +28,7 @@ class ApiV1NerRequest(SdkBaseModel):
     or ``texts``; the response is then {"results": [...]}, one single-text response per input text in input order. Size
     limits are on the endpoint's docs page -- most cap the combined length of all items at the single-text limit."""
 
-    types: Optional[list[Type1OrStr]] = UNSET
+    types: Optional[list[TypeSaplingDetectionApiOrStr]] = UNSET
     """Entity types to recognize. Default: all of them."""
 
 
@@ -37,4 +37,4 @@ class ApiV1NerRequestDict(TypedDict):
     return_usage: NotRequired[bool]
     text: str
     texts: NotRequired[list[str]]
-    types: NotRequired[list[Type1OrStr]]
+    types: NotRequired[list[TypeSaplingDetectionApiOrStr]]

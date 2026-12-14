@@ -4,14 +4,25 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.api_v1_file_extract400_error1 import ApiV1FileExtract400Error1
-from ..models.api_v1_file_extract413_error1 import ApiV1FileExtract413Error1
+from ..models.api_v1_file_summarize400_error_sapling_summarize_file import (
+    ApiV1FileSummarize400ErrorSaplingSummarizeFile,
+)
+from ..models.api_v1_file_summarize413_error_sapling_summarize_file import (
+    ApiV1FileSummarize413ErrorSaplingSummarizeFile,
+)
+from ..models.api_v1_file_summarize429_error_sapling_summarize_file import (
+    ApiV1FileSummarize429ErrorSaplingSummarizeFile,
+)
 from ..models.error import Error
-from ..models.payment_required1 import PaymentRequired1
-from ..models.rate_limited1 import RateLimited1
+from ..models.payment_required_model import PaymentRequiredModel
 
 SaplingSummarizeFileErrorBody: TypeAlias = (
-    ApiV1FileExtract400Error1 | Error | PaymentRequired1 | ApiV1FileExtract413Error1 | RateLimited1 | RawError
+    ApiV1FileSummarize400ErrorSaplingSummarizeFile
+    | Error
+    | PaymentRequiredModel
+    | ApiV1FileSummarize413ErrorSaplingSummarizeFile
+    | ApiV1FileSummarize429ErrorSaplingSummarizeFile
+    | RawError
 )
 
 
@@ -20,15 +31,15 @@ class _SaplingSummarizeFileError:
     def map(self, status_code: int, content: bytes) -> SaplingSummarizeFileErrorBody:
         match status_code:
             case 400:
-                return decode_json[ApiV1FileExtract400Error1](content)
+                return decode_json[ApiV1FileSummarize400ErrorSaplingSummarizeFile](content)
             case 401 | 403 | 500 | 502:
                 return decode_json[Error](content)
             case 402:
-                return decode_json[PaymentRequired1](content)
+                return decode_json[PaymentRequiredModel](content)
             case 413:
-                return decode_json[ApiV1FileExtract413Error1](content)
+                return decode_json[ApiV1FileSummarize413ErrorSaplingSummarizeFile](content)
             case 429:
-                return decode_json[RateLimited1](content)
+                return decode_json[ApiV1FileSummarize429ErrorSaplingSummarizeFile](content)
             case _:
                 return RawError(status_code, content)
 

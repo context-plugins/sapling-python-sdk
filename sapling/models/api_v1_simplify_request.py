@@ -19,6 +19,9 @@ class ApiV1SimplifyRequest(SdkBaseModel):
     """Terms the rewrite must keep exactly as written (product names, defined legal terms)."""
 
     reading_level: Optional[ReadingLevelOrStr] = UNSET
+    """Target audience: "plain" (plain-language style for a general audience, the default), "elementary" (~US grade
+    3-5), "middle_school" (~grade 6-8) or "high_school" (~grade 9-10)."""
+
     return_usage: bool = False
     """When true, a successful JSON-object response additionally carries "usage": {"characters": <n>} — the billable
     character count this request submitted (0 for unbilled requests; the 2.5x adjustment for logographic languages is

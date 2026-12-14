@@ -3,17 +3,19 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.label2 import Label2OrInt
-from .usage_variant_qtdtqd import UsageVariantQtdtqd, UsageVariantQtdtqdDict
+from .enums.label_sapling_detection_api import LabelSaplingDetectionApiOrInt
+from .usage import Usage, UsageDict
 
 
 class ApiV1ProfanityResponse(SdkBaseModel):
-    labels: Optional[list[Label2OrInt]] = UNSET
+    labels: Optional[list[LabelSaplingDetectionApiOrInt]] = UNSET
     toks: Optional[list[str]] = UNSET
-    usage: Optional[UsageVariantQtdtqd] = UNSET
+    usage: Optional[Usage] = UNSET
+    """Present only when the request sent return_usage: true. characters is the billable character count the request
+    submitted; see the return_usage request field for the exact semantics."""
 
 
 class ApiV1ProfanityResponseDict(TypedDict):
-    labels: NotRequired[list[Label2OrInt]]
+    labels: NotRequired[list[LabelSaplingDetectionApiOrInt]]
     toks: NotRequired[list[str]]
-    usage: NotRequired[UsageVariantQtdtqdDict]
+    usage: NotRequired[UsageDict]

@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .document import Document, DocumentDict
-from .usage_variant_qtdtqd import UsageVariantQtdtqd, UsageVariantQtdtqdDict
+from .usage import Usage, UsageDict
 
 
 class ApiV1FileExtractResponse(SdkBaseModel):
@@ -14,7 +14,9 @@ class ApiV1FileExtractResponse(SdkBaseModel):
     document: Optional[Document] = UNSET
     fields: Optional[list[dict[str, Any]]] = UNSET
     missing: Optional[list[str]] = UNSET
-    usage: Optional[UsageVariantQtdtqd] = UNSET
+    usage: Optional[Usage] = UNSET
+    """Present only when the request sent return_usage: true. characters is the billable character count the request
+    submitted; see the return_usage request field for the exact semantics."""
 
 
 class ApiV1FileExtractResponseDict(TypedDict):
@@ -22,4 +24,4 @@ class ApiV1FileExtractResponseDict(TypedDict):
     document: NotRequired[DocumentDict]
     fields: NotRequired[list[dict[str, Any]]]
     missing: NotRequired[list[str]]
-    usage: NotRequired[UsageVariantQtdtqdDict]
+    usage: NotRequired[UsageDict]

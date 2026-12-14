@@ -69,7 +69,7 @@ class Files:
                 body uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
-                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
+                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(self._with_raw_response.sapling_chunk_html(body, request_options=request_options))
 
@@ -104,7 +104,7 @@ class Files:
                 body uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
-                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
+                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(self._with_raw_response.sapling_chunk_text(body, request_options=request_options))
 
@@ -153,7 +153,8 @@ class Files:
                 operation; send an API key. The uploaded file is over 30MB. Body: {"error": "<reason>"}. Too many
                 uploads in the last minute. No Retry-After or rate-limit headers are sent; back off and retry.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                ``ApiV1IngestDocxToText400ErrorSaplingDocxToText | Error | PaymentRequiredModel |
+                ApiV1IngestDocxToText413ErrorSaplingDocxToText | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_docx_to_text(
                 file,
@@ -211,7 +212,8 @@ class Files:
                 operation; send an API key. The uploaded file is over 30MB. Body: {"error": "<reason>"}. Too many
                 uploads in the last minute. No Retry-After or rate-limit headers are sent; back off and retry.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                ``ApiV1IngestPdfToText400ErrorSaplingPdfToText | Error | PaymentRequiredModel |
+                ApiV1IngestPdfToText413ErrorSaplingPdfToText | RawError``."""
         return unwrap(
             self._with_raw_response.sapling_pdf_to_text(
                 file,
@@ -262,7 +264,7 @@ class AsyncFiles:
                 body uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
-                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
+                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(await self._with_raw_response.sapling_chunk_html(body, request_options=request_options))
 
@@ -297,7 +299,7 @@ class AsyncFiles:
                 body uses ``message`` and ``result`` keys, not the usual ``msg``. Applies to requests authenticated via
                 the Authorization header; a body-key-only request over the limit fails authentication instead (401),
                 because the key cannot be read from the oversized body. Unexpected server error. Report persistent
-                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequired1 | PayloadTooLarge1 |
+                occurrences to support@sapling.ai. ``error`` is ``Error | PaymentRequiredModel | PayloadTooLargeModel |
                 RawError``."""
         return unwrap(await self._with_raw_response.sapling_chunk_text(body, request_options=request_options))
 
@@ -346,7 +348,8 @@ class AsyncFiles:
                 operation; send an API key. The uploaded file is over 30MB. Body: {"error": "<reason>"}. Too many
                 uploads in the last minute. No Retry-After or rate-limit headers are sent; back off and retry.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                ``ApiV1IngestDocxToText400ErrorSaplingDocxToText | Error | PaymentRequiredModel |
+                ApiV1IngestDocxToText413ErrorSaplingDocxToText | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_docx_to_text(
                 file,
@@ -404,7 +407,8 @@ class AsyncFiles:
                 operation; send an API key. The uploaded file is over 30MB. Body: {"error": "<reason>"}. Too many
                 uploads in the last minute. No Retry-After or rate-limit headers are sent; back off and retry.
                 Unexpected server error. Report persistent occurrences to support@sapling.ai. ``error`` is
-                ``ApiV1FileExtract413Error1 | Error | PaymentRequired1 | RawError``."""
+                ``ApiV1IngestPdfToText400ErrorSaplingPdfToText | Error | PaymentRequiredModel |
+                ApiV1IngestPdfToText413ErrorSaplingPdfToText | RawError``."""
         return unwrap(
             await self._with_raw_response.sapling_pdf_to_text(
                 file,
@@ -508,7 +512,7 @@ class FilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/ingest/docx_to_text"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -555,7 +559,7 @@ class FilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         return self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/ingest/pdf_to_text"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -656,7 +660,7 @@ class AsyncFilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/ingest/docx_to_text"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
@@ -703,7 +707,7 @@ class AsyncFilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         return await self._client.execute(
             http_method="POST",
             url_template=self._server.default("/api/v1/ingest/pdf_to_text"),
-            query_params=[param[bool | None]("return_usageQuery", return_usage_query), param[str | None]("key", key)],
+            query_params=[param[bool | None]("return_usage", return_usage_query), param[str | None]("key", key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(
                 file_part("file", file),
